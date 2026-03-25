@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Invoice | RaviMart</title>
+  <meta name="description" content="RaviMart order invoice." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles-unified.css" />
+  <style>
+    .inv { padding: 24px 0; }
+    .paper { border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; padding: 16px; }
+    .head { display:flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .title { font-weight: 700; font-size: 20px; margin: 0; }
+    .meta { color: #64748b; font-size: 14px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .box { border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+    th { color: #475569; font-weight: 600; }
+    .total { font-weight: 700; }
+    .actions { display:flex; gap:8px; margin-top: 12px; }
+    @media print { .no-print { display: none !important; } .paper { border: none; } }
+  </style>
+</head>
+<body>
+  <header class="header no-print">
+    <div class="container header__inner">
+      <a class="brand" href="./index.html">RaviMart</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./index.html" class="nav__link">Home</a>
+        <a href="./shop.html" class="nav__link">Shop</a>
+      </nav>
+      <button class="nav__toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main class="inv">
+    <div class="container">
+      <div class="paper" id="invoice">
+        <div class="head">
+          <div>
+            <h1 class="title">Invoice</h1>
+            <div class="meta">Order ID: <span id="orderId">—</span></div>
+            <div class="meta">Date: <span id="date">—</span></div>
+          </div>
+          <div class="no-print">
+            <button id="printBtn" class="btn">Print</button>
+            <a id="downloadBtn" class="btn" href="#">Download</a>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 12px;">
+          <div class="box">
+            <div class="meta">Billed From</div>
+            <div>RaviMart</div>
+            <div>Electricals & Hardware</div>
+            <div>support@ravimart.example</div>
+          </div>
+          <div class="box">
+            <div class="meta">Billed To</div>
+            <div id="custName">—</div>
+            <div id="custAddr">—</div>
+            <div id="custEmail">—</div>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table aria-label="Invoice items">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Unit Price</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody id="itemsBody"></tbody>
+          </table>
+        </div>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <div></div>
+          <div class="box">
+            <div class="row"><span>Subtotal</span> <span id="subtotal">₹0</span></div>
+            <div class="row"><span>Tax (18%)</span> <span id="tax">₹0</span></div>
+            <div class="row"><span>Shipping</span> <span id="shipping">₹0</span></div>
+            <div class="row total"><span>Total</span> <span id="total">₹0</span></div>
+          </div>
+        </div>
+
+        <div class="actions no-print">
+          <a class="btn btn--primary" href="./shop.html">Continue Shopping</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer no-print">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> RaviMart</p>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+  <script src="./invoice.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin • Reports | RaviMart</title>
+  <meta name="description" content="Sales and order reports for RaviMart." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles-admin.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-dashboard">
+  <!-- Admin Sidebar -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="admin-sidebar-header">
+      <a href="./admin-dashboard.html" class="admin-brand">
+        <i class="fas fa-bolt"></i>
+        <span>RaviMart Admin</span>
+      </a>
+    </div>
+    
+    <nav class="admin-nav">
+      <a href="./admin-dashboard.html" class="admin-nav-item">
+        <i class="fas fa-tachometer-alt"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="./admin-products.html" class="admin-nav-item">
+        <i class="fas fa-box"></i>
+        <span>Products</span>
+      </a>
+      <a href="./admin-orders.html" class="admin-nav-item">
+        <i class="fas fa-shopping-cart"></i>
+        <span>Orders</span>
+      </a>
+      <a href="./admin-consultations.html" class="admin-nav-item">
+        <i class="fas fa-comments"></i>
+        <span>Consultations</span>
+      </a>
+      <a href="./admin-reports.html" class="admin-nav-item active">
+        <i class="fas fa-chart-bar"></i>
+        <span>Reports</span>
+      </a>
+      
+      <a href="#" class="admin-nav-item admin-nav-logout">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Admin Main Content -->
+  <main class="admin-main">
+    <header class="admin-header">
+      <h1 class="admin-title">Reports</h1>
+      <div class="admin-actions">
+        <button class="admin-btn">
+          <i class="fas fa-bell"></i>
+          <span>Notifications</span>
+        </button>
+        <button class="admin-btn admin-btn--primary">
+          <i class="fas fa-user"></i>
+          <span>Admin</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <div class="admin-card">
+        <div class="admin-card-body" style="text-align: center; padding: var(--admin-spacing-2xl);">
+          <i class="fas fa-chart-bar" style="font-size: 64px; color: var(--admin-primary); margin-bottom: var(--admin-spacing);"></i>
+          <h2 style="color: var(--admin-text-primary); margin-bottom: var(--admin-spacing);">Reports & Analytics</h2>
+          <p style="color: var(--admin-text-secondary); margin-bottom: var(--admin-spacing-lg);">Use the main dashboard to view reports and analytics.</p>
+          <a href="./admin-dashboard.html" class="admin-btn admin-btn--primary" style="font-size: 16px; padding: var(--admin-spacing) var(--admin-spacing-lg);">
+            <i class="fas fa-arrow-left"></i>
+            Go to Dashboard
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Redirect to main dashboard after 3 seconds
+    setTimeout(function() {
+      window.location.href = './admin-dashboard.html';
+    }, 3000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin • Products | RaviMart</title>
+  <meta name="description" content="Manage products, pricing, and stock in RaviMart." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles-admin.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-dashboard">
+  <!-- Admin Sidebar -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="admin-sidebar-header">
+      <a href="./admin-dashboard.html" class="admin-brand">
+        <i class="fas fa-bolt"></i>
+        <span>RaviMart Admin</span>
+      </a>
+    </div>
+    
+    <nav class="admin-nav">
+      <a href="./admin-dashboard.html" class="admin-nav-item">
+        <i class="fas fa-tachometer-alt"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="./admin-products.html" class="admin-nav-item active">
+        <i class="fas fa-box"></i>
+        <span>Products</span>
+      </a>
+      <a href="./admin-orders.html" class="admin-nav-item">
+        <i class="fas fa-shopping-cart"></i>
+        <span>Orders</span>
+      </a>
+      <a href="./admin-consultations.html" class="admin-nav-item">
+        <i class="fas fa-comments"></i>
+        <span>Consultations</span>
+      </a>
+      <a href="#" class="admin-nav-item admin-nav-logout" onclick="AdminAuth.logout()">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Admin Main Content -->
+  <main class="admin-main">
+    <header class="admin-header">
+      <h1 class="admin-title">Products Management</h1>
+      <div class="admin-actions">
+        <button class="admin-btn" onclick="refreshProducts()">
+          <i class="fas fa-sync-alt"></i>
+          <span>Refresh</span>
+        </button>
+        <button class="admin-btn admin-btn--primary" onclick="showAddProductModal()">
+          <i class="fas fa-plus"></i>
+          <span>Add Product</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <!-- Search and Filters -->
+      <div class="admin-card">
+        <div class="admin-card-body">
+          <div style="display: flex; gap: var(--admin-spacing); margin-bottom: var(--admin-spacing);">
+            <input type="text" id="searchInput" placeholder="Search products..." style="flex: 1; padding: var(--admin-spacing-sm); border: 1px solid var(--admin-border); border-radius: var(--admin-radius);">
+            <select id="categoryFilter" style="padding: var(--admin-spacing-sm); border: 1px solid var(--admin-border); border-radius: var(--admin-radius);">
+              <option value="">All Categories</option>
+              <option value="Electricals">Electricals</option>
+              <option value="Hardware">Hardware</option>
+              <option value="Tools">Tools</option>
+              <option value="Accessories">Accessories</option>
+            </select>
+            <button class="admin-btn" onclick="filterProducts()">
+              <i class="fas fa-filter"></i>
+              <span>Filter</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Products Table -->
+      <div class="admin-card">
+        <div class="admin-card-body">
+          <div class="admin-table-container">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="productsTableBody">
+                <!-- Products will be loaded here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Product Modal -->
+  <div id="productModal" class="admin-modal" style="display: none;">
+    <div class="admin-modal-content">
+      <div class="admin-modal-header">
+        <h3 id="modalTitle">Add Product</h3>
+        <button class="admin-modal-close" onclick="closeProductModal()">&times;</button>
+      </div>
+      <div class="admin-modal-body">
+        <div class="admin-form-group">
+          <label for="productName">Product Name</label>
+          <input type="text" id="productName" class="admin-input" required>
+        </div>
+        <div class="admin-form-group">
+          <label for="productCategory">Category</label>
+          <select id="productCategory" class="admin-input">
+            <option value="Electricals">Electricals</option>
+            <option value="Hardware">Hardware</option>
+            <option value="Tools">Tools</option>
+            <option value="Accessories">Accessories</option>
+          </select>
+        </div>
+        <div class="admin-form-group">
+          <label for="productPrice">Price</label>
+          <input type="number" id="productPrice" class="admin-input" min="0" step="0.01" required>
+        </div>
+        <div class="admin-form-group">
+          <label for="productStock">Stock</label>
+          <input type="number" id="productStock" class="admin-input" min="0" required>
+        </div>
+        <div class="admin-form-group">
+          <label for="productDescription">Description</label>
+          <textarea id="productDescription" class="admin-input" rows="3"></textarea>
+        </div>
+        <div class="admin-form-group">
+          <label for="productImage">Image URL</label>
+          <input type="text" id="productImage" class="admin-input" placeholder="https://example.com/image.jpg">
+        </div>
+        <div class="admin-form-group">
+          <label>
+            <input type="checkbox" id="productActive" checked>
+            Active
+          </label>
+        </div>
+      </div>
+      <div class="admin-modal-footer">
+        <button type="button" class="admin-btn admin-btn--outline" onclick="closeProductModal()">Cancel</button>
+        <button type="button" class="admin-btn admin-btn--primary" onclick="saveProduct()">Save Product</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./admin-auth.js"></script>
+  <script>
+    let products = [];
+    let currentEditId = null;
+
+    // Load products from API
+    async function loadProducts() {
+      try {
+        console.log('Loading products...');
+        
+        // First try to get products without auth to test
+        let response = await fetch('/api/admin/products', {
+          headers: { 'accept': 'application/json' },
+          credentials: 'include'
+        });
+        
+        console.log('Products response status:', response.status);
+        
+        // If 401/403, try public products endpoint
+        if (!response.ok) {
+          console.log('Admin auth failed, trying public products endpoint');
+          response = await fetch('/api/products?limit=10', {
+            headers: { 'accept': 'application/json' }
+          });
+        }
+        
+        if (response.ok) {
+          const data = await response.json();
+          console.log('Products data:', data);
+          
+          // Handle different response formats
+          if (Array.isArray(data)) {
+            products = data;
+          } else if (data.data && Array.isArray(data.data)) {
+            products = data.data;
+          } else {
+            console.log('Unexpected data format:', data);
+            products = [];
+          }
+          
+          console.log('Final products array:', products);
+          renderProducts();
+        } else {
+          console.error('Failed to load products, status:', response.status);
+          // Force demo data to test rendering
+          console.log('Using demo data to test rendering');
+          products = [
+            { _id: '1', name: 'LED Bulb 12W', category: 'electricals', price: 199, stock: 50, isActive: true, images: [] },
+            { _id: '2', name: 'Extension Board 4-Socket', category: 'electricals', price: 599, stock: 30, isActive: true, images: [] },
+            { _id: '3', name: 'Hammer 16oz', category: 'hardware', price: 349, stock: 25, isActive: true, images: [] },
+            { _id: '4', name: 'Adjustable Wrench', category: 'hardware', price: 429, stock: 20, isActive: true, images: [] }
+          ];
+          renderProducts();
+        }
+      } catch (error) {
+        console.error('Error loading products:', error);
+        // Force demo data to test rendering
+        console.log('Using demo data due to error');
+        products = [
+          { _id: '1', name: 'LED Bulb 12W', category: 'electricals', price: 199, stock: 50, isActive: true, images: [] },
+          { _id: '2', name: 'Extension Board 4-Socket', category: 'electricals', price: 599, stock: 30, isActive: true, images: [] },
+          { _id: '3', name: 'Hammer 16oz', category: 'hardware', price: 349, stock: 25, isActive: true, images: [] },
+          { _id: '4', name: 'Adjustable Wrench', category: 'hardware', price: 429, stock: 20, isActive: true, images: [] }
+        ];
+        renderProducts();
+      }
+    }
+
+    // Render products in table
+    function renderProducts() {
+      console.log('renderProducts called with:', products.length, 'products');
+      const tbody = document.getElementById('productsTableBody');
+      
+      if (!tbody) {
+        console.error('productsTableBody not found!');
+        return;
+      }
+      
+      if (products.length === 0) {
+        console.log('No products to display, showing empty state');
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" style="text-align: center; padding: var(--admin-spacing-2xl); color: var(--admin-text-muted);">
+              <i class="fas fa-box-open" style="font-size: 48px; margin-bottom: var(--admin-spacing); color: var(--admin-primary);"></i>
+              <h4 style="color: var(--admin-text-primary); margin-bottom: var(--admin-spacing-sm);">No Products Yet</h4>
+              <p style="color: var(--admin-text-secondary);">Products will appear here once you start adding inventory.</p>
+              <button class="admin-btn admin-btn--primary" onclick="showAddProductModal()" style="margin-top: var(--admin-spacing);">
+                <i class="fas fa-plus"></i>
+                Add Your First Product
+              </button>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      console.log('Rendering products table with data:', products);
+      tbody.innerHTML = products.map(product => `
+        <tr style="border-bottom: 1px solid var(--admin-border);">
+          <td style="padding: var(--admin-spacing);">
+            <div style="display: flex; align-items: center; gap: var(--admin-spacing-sm);">
+              <img src="${product.images && product.images[0] ? product.images[0] : 'https://via.placeholder.com/50'}" 
+                   alt="${product.name}" 
+                   style="width: 50px; height: 50px; object-fit: cover; border-radius: var(--admin-radius); border: 1px solid var(--admin-border);">
+            </div>
+          </td>
+          <td style="padding: var(--admin-spacing);">
+            <div style="font-weight: 600; color: var(--admin-text-primary); margin-bottom: 4px;">${product.name}</div>
+            <div style="font-size: 12px; color: var(--admin-text-muted);">SKU: ${product.sku || 'N/A'}</div>
+          </td>
+          <td style="padding: var(--admin-spacing);">
+            <span class="admin-badge" style="background: var(--admin-primary-light); color: var(--admin-primary);">
+              ${product.category || 'Uncategorized'}
+            </span>
+          </td>
+          <td style="padding: var(--admin-spacing);">
+            <div style="font-weight: 600; color: var(--admin-text-primary);">₹${product.price.toFixed(2)}</div>
+            ${product.discount > 0 ? `<div style="font-size: 12px; color: var(--admin-error);">-₹${product.discount.toFixed(2)}</div>` : ''}
+          </td>
+          <td style="padding: var(--admin-spacing);">
+            <div style="display: flex; align-items: center; gap: var(--admin-spacing-sm);">
+              <span style="font-weight: 600; ${product.stock < 10 ? 'color: var(--admin-warning);' : product.stock === 0 ? 'color: var(--admin-error);' : 'color: var(--admin-text-primary);'}">
+                ${product.stock}
+              </span>
+              <span style="font-size: 12px; color: var(--admin-text-muted);">units</span>
+            </div>
+          </td>
+          <td style="padding: var(--admin-spacing);">
+            <span class="admin-badge ${product.isActive ? 'admin-badge--success' : 'admin-badge--danger'}">
+              <i class="fas fa-${product.isActive ? 'check' : 'times'}" style="font-size: 10px; margin-right: 4px;"></i>
+              ${product.isActive ? 'Active' : 'Inactive'}
+            </span>
+          </td>
+          <td style="padding: var(--admin-spacing);">
+            <div style="display: flex; gap: var(--admin-spacing-sm);">
+              <button class="admin-btn admin-btn--sm admin-btn--outline" onclick="editProduct('${product._id}')" title="Edit Product">
+                <i class="fas fa-edit"></i>
+              </button>
+              <button class="admin-btn admin-btn--sm admin-btn--outline" onclick="viewProduct('${product._id}')" title="View Details">
+                <i class="fas fa-eye"></i>
+              </button>
+              <button class="admin-btn admin-btn--sm admin-btn--danger" onclick="deleteProduct('${product._id}')" title="Delete Product">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+      console.log('Products rendered successfully');
+    }
+
+    // Show add product modal
+    function showAddProductModal() {
+      currentEditId = null;
+      document.getElementById('modalTitle').textContent = 'Add Product';
+      document.getElementById('productName').value = '';
+      document.getElementById('productCategory').value = 'Electricals';
+      document.getElementById('productPrice').value = '';
+      document.getElementById('productStock').value = '';
+      document.getElementById('productDescription').value = '';
+      document.getElementById('productImage').value = '';
+      document.getElementById('productActive').checked = true;
+      document.getElementById('productModal').style.display = 'flex';
+    }
+
+    // Edit product
+    function editProduct(id) {
+      const product = products.find(p => p._id === id);
+      if (!product) return;
+
+      currentEditId = id;
+      document.getElementById('modalTitle').textContent = 'Edit Product';
+      document.getElementById('productName').value = product.name;
+      document.getElementById('productCategory').value = product.category || 'Electricals';
+      document.getElementById('productPrice').value = product.price;
+      document.getElementById('productStock').value = product.stock;
+      document.getElementById('productDescription').value = product.description || '';
+      document.getElementById('productImage').value = product.images && product.images[0] ? product.images[0] : '';
+      document.getElementById('productActive').checked = product.isActive;
+      document.getElementById('productModal').style.display = 'flex';
+    }
+
+    // View product details
+    function viewProduct(id) {
+      const product = products.find(p => p._id === id);
+      if (!product) return;
+
+      const details = `
+Product Details:
+================
+Name: ${product.name}
+SKU: ${product.sku || 'N/A'}
+Category: ${product.category || 'Uncategorized'}
+Price: ₹${product.price.toFixed(2)}
+${product.discount > 0 ? `Discount: ₹${product.discount.toFixed(2)}\n` : ''}Stock: ${product.stock} units
+Status: ${product.isActive ? 'Active' : 'Inactive'}
+Description: ${product.description || 'No description available'}
+      `;
+      
+      alert(details);
+    }
+
+    // Close modal
+    function closeProductModal() {
+      document.getElementById('productModal').style.display = 'none';
+    }
+
+    // Save product
+    async function saveProduct() {
+      const productData = {
+        name: document.getElementById('productName').value,
+        category: document.getElementById('productCategory').value,
+        price: parseFloat(document.getElementById('productPrice').value),
+        stock: parseInt(document.getElementById('productStock').value),
+        description: document.getElementById('productDescription').value,
+        images: document.getElementById('productImage').value ? [document.getElementById('productImage').value] : [],
+        isActive: document.getElementById('productActive').checked
+      };
+
+      try {
+        const url = currentEditId ? `/api/admin/products/${currentEditId}` : '/api/admin/products';
+        const method = currentEditId ? 'PUT' : 'POST';
+        
+        const response = await fetch(url, {
+          method: method,
+          headers: {
+            'Content-Type': 'application/json',
+            'accept': 'application/json'
+          },
+          credentials: 'include',
+          body: JSON.stringify(productData)
+        });
+
+        if (response.ok) {
+          closeProductModal();
+          loadProducts();
+        } else if (response.status === 401 || response.status === 403) {
+          window.location.href = './admin-login.html';
+        } else {
+          alert('Failed to save product');
+        }
+      } catch (error) {
+        console.error('Error saving product:', error);
+        alert('Error saving product');
+      }
+    }
+
+    // Delete product
+    async function deleteProduct(id) {
+      if (!confirm('Are you sure you want to delete this product?')) return;
+
+      try {
+        const response = await fetch(`/api/admin/products/${id}`, {
+          method: 'DELETE',
+          headers: { 'accept': 'application/json' },
+          credentials: 'include'
+        });
+
+        if (response.ok) {
+          loadProducts();
+        } else if (response.status === 401 || response.status === 403) {
+          window.location.href = './admin-login.html';
+        } else {
+          alert('Failed to delete product');
+        }
+      } catch (error) {
+        console.error('Error deleting product:', error);
+        alert('Error deleting product');
+      }
+    }
+
+    // Filter products
+    function filterProducts() {
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+      const category = document.getElementById('categoryFilter').value;
+      
+      const filtered = products.filter(product => {
+        const matchesSearch = product.name.toLowerCase().includes(searchTerm);
+        const matchesCategory = !category || product.category === category;
+        return matchesSearch && matchesCategory;
+      });
+      
+      // Temporarily replace products array for rendering
+      const temp = products;
+      products = filtered;
+      renderProducts();
+      products = temp;
+    }
+
+    // Refresh products
+    function refreshProducts() {
+      loadProducts();
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', async function() {
+      console.log('Page loaded, clearing all data...');
+      
+      // Clear all localStorage data
+      localStorage.clear();
+      console.log('LocalStorage cleared');
+      
+      // Reset products array to empty
+      products = [];
+      console.log('Products array reset to empty');
+      
+      // Force render empty state
+      renderProducts();
+      
+      // Try to load real data (should be empty now)
+      loadProducts();
+      
+      // Search on input
+      document.getElementById('searchInput').addEventListener('input', filterProducts);
+      document.getElementById('categoryFilter').addEventListener('change', filterProducts);
+    });
+  </script>
+</body>
+</html>

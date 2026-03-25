@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Access | RaviMart</title>
+  <meta name="description" content="Admin access verification for RaviMart" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles-admin.css" />
+  <style>
+    .admin-access { display: grid; place-items: center; min-height: calc(100vh - 140px); padding: 40px 16px; background: linear-gradient(135deg, #1e293b 0%, #334155 100%); }
+    .card--admin-access { width: 100%; max-width: 480px; padding: 32px; text-align: center; }
+    .admin-access__icon { font-size: 48px; margin-bottom: 16px; }
+    .admin-access__title { font-size: 24px; font-weight: 700; color: #ffffff; margin: 0 0 8px; }
+    .admin-access__subtitle { color: #cbd5e1; font-size: 16px; margin: 0 0 32px; }
+    .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; text-align: left; }
+    .label { font-weight: 600; font-size: 14px; color: #ffffff; }
+    .input { padding: 14px 16px; border: 1px solid #475569; border-radius: 10px; background: #1e293b; color: #ffffff; font-size: 16px; outline: none; transition: all 200ms ease; }
+    .input:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); }
+    .input::placeholder { color: #64748b; }
+    .btn--admin { width: 100%; padding: 14px 20px; background: #dc2626; color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 200ms ease; }
+    .btn--admin:hover { background: #b91c1c; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3); }
+    .btn--admin:disabled { background: #475569; cursor: not-allowed; transform: none; box-shadow: none; }
+    .alert { background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; font-size: 14px; display: none; }
+    .alert.show { display: block; }
+    .security-note { margin-top: 24px; padding: 16px; background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 8px; }
+    .security-note__title { font-weight: 600; color: #3b82f6; margin: 0 0 8px; font-size: 14px; }
+    .security-note__text { color: #cbd5e1; font-size: 13px; margin: 0; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <header class="header" style="background: #1e293b; border-bottom: 1px solid #334155;">
+    <div class="container header__inner">
+      <a class="brand" href="./index.html" style="color: #ffffff;">RaviMart</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./index.html" class="nav__link" style="color: #cbd5e1;">Home</a>
+        <a href="./shop.html" class="nav__link" style="color: #cbd5e1;">Shop</a>
+        <a href="./login.html" class="nav__link" style="color: #cbd5e1;">Customer Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin-access">
+    <div class="card card--admin-access" style="background: #1e293b; border: 1px solid #334155;">
+      <div class="admin-access__icon">🔐</div>
+      <h1 class="admin-access__title">Admin Access Required</h1>
+      <p class="admin-access__subtitle">Enter the admin access code to continue</p>
+
+      <div id="accessError" class="alert" role="alert"></div>
+
+      <form id="accessForm" novalidate>
+        <div class="field">
+          <label class="label" for="accessCode">Admin Access Code</label>
+          <input 
+            id="accessCode" 
+            name="accessCode" 
+            class="input" 
+            type="password" 
+            placeholder="Enter admin access code" 
+            autocomplete="off"
+            required 
+          />
+        </div>
+
+        <button type="submit" class="btn btn--admin" id="verifyBtn">
+          Verify Access Code
+        </button>
+      </form>
+
+      <div class="security-note">
+        <h3 class="security-note__title">🛡️ Security Notice</h3>
+        <p class="security-note__text">
+          This is a secure admin access point. Unauthorized access attempts are monitored and logged. 
+          Only authorized administrators should proceed.
+        </p>
+      </div>
+
+      <div style="margin-top: 24px;">
+        <a href="./index.html" style="color: #64748b; text-decoration: none; font-size: 14px;">
+          ← Back to Home
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer" style="background: #1e293b; border-top: 1px solid #334155; color: #64748b;">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> RaviMart</p>
+    </div>
+  </footer>
+
+  <script>
+    // Admin Access Code - In production, this should be stored securely on the server
+    const ADMIN_ACCESS_CODE = 'ADMIN2024';
+    
+    function showError(message) {
+      const errorEl = document.getElementById('accessError');
+      errorEl.textContent = message;
+      errorEl.classList.add('show');
+      
+      // Hide error after 5 seconds
+      setTimeout(() => {
+        errorEl.classList.remove('show');
+      }, 5000);
+    }
+
+    function hideError() {
+      const errorEl = document.getElementById('accessError');
+      errorEl.classList.remove('show');
+    }
+
+    function verifyAccessCode(code) {
+      return code === ADMIN_ACCESS_CODE;
+    }
+
+    function grantAccess() {
+      // Set session flag for admin access
+      sessionStorage.setItem('adminAccessGranted', 'true');
+      
+      // Redirect to admin login page
+      window.location.replace('./admin-login.html');
+    }
+
+    function handleAccessSubmit(e) {
+      e.preventDefault();
+      
+      const form = e.currentTarget;
+      const accessCode = document.getElementById('accessCode').value.trim();
+      const verifyBtn = document.getElementById('verifyBtn');
+      
+      // Clear previous errors
+      hideError();
+      
+      // Validate input
+      if (!accessCode) {
+        showError('Please enter the admin access code.');
+        return;
+      }
+      
+      // Disable button during verification
+      verifyBtn.disabled = true;
+      verifyBtn.textContent = 'Verifying...';
+      
+      // Simulate verification delay for security
+      setTimeout(() => {
+        if (verifyAccessCode(accessCode)) {
+          // Success - grant access
+          grantAccess();
+        } else {
+          // Failed - show error
+          showError('Invalid Admin Code. Access Denied.');
+          verifyBtn.disabled = false;
+          verifyBtn.textContent = 'Verify Access Code';
+          
+          // Clear the input field
+          document.getElementById('accessCode').value = '';
+          
+          // Focus back to input
+          document.getElementById('accessCode').focus();
+        }
+      }, 1000);
+    }
+
+    // Check if access is already granted
+    function checkExistingAccess() {
+      if (sessionStorage.getItem('adminAccessGranted') === 'true') {
+        window.location.replace('./admin-login.html');
+        return true;
+      }
+      return false;
+    }
+
+    // Initialize the page
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set current year
+      const yearEl = document.getElementById('year');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+      
+      // Check if user already has access
+      if (checkExistingAccess()) {
+        return;
+      }
+      
+      // Add form submit handler
+      const form = document.getElementById('accessForm');
+      if (form) {
+        form.addEventListener('submit', handleAccessSubmit);
+      }
+      
+      // Focus on access code input
+      const accessInput = document.getElementById('accessCode');
+      if (accessInput) {
+        setTimeout(() => accessInput.focus(), 100);
+      }
+    });
+  </script>
+</body>
+</html>

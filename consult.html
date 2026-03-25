@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Consultation | RaviMart</title>
+  <meta name="description" content="Request expert consultation for RaviMart products." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles-unified.css" />
+  <style>
+    .consult { padding: 24px 0; }
+    .layout { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 16px; }
+    .panel { border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; overflow: hidden; }
+    .panel__head { display: flex; align-items: center; justify-content: space-between; padding: 12px; border-bottom: 1px solid #e2e8f0; }
+    .panel__title { font-weight: 600; margin: 0; font-size: 16px; }
+    .panel__body { padding: 12px; }
+
+    .field { display:flex; flex-direction:column; gap:6px; margin-bottom: 10px; }
+    .label { font-weight: 600; font-size: 14px; }
+    .input, .select, .textarea { padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; }
+    .textarea { min-height: 120px; resize: vertical; }
+    .input:focus, .select:focus, .textarea:focus { border-color:#0ea5e9; box-shadow:0 0 0 3px rgba(14,165,233,0.2); outline:none; }
+    .error { color: #b91c1c; font-size: 13px; }
+    .success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 10px; border-radius: 8px; margin-bottom: 12px; display: none; }
+
+    .list { display: flex; flex-direction: column; gap: 10px; }
+    .item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; background: #fff; }
+    .item__title { font-weight: 600; margin: 0 0 4px; }
+    .meta { color: #64748b; font-size: 13px; }
+
+    @media (max-width: 900px){ .layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="./index.html">RaviMart</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./index.html" class="nav__link">Home</a>
+        <a href="./shop.html" class="nav__link">Shop</a>
+        <a href="./customer.html" class="nav__link">Dashboard</a>
+      </nav>
+      <button class="nav__toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main class="consult">
+    <div class="container">
+      <h1 class="section__title" style="margin:0 0 12px;">Request Consultation</h1>
+
+      <div class="layout">
+        <section class="panel">
+          <div class="panel__head">
+            <h2 class="panel__title">New Request</h2>
+          </div>
+          <div class="panel__body">
+            <div id="formSuccess" class="success"></div>
+            <form id="consultForm" novalidate>
+              <div class="field">
+                <label class="label" for="product">Product</label>
+                <select id="product" class="select"></select>
+                <div id="productError" class="error"></div>
+              </div>
+              <div class="field">
+                <label class="label" for="subject">Subject</label>
+                <input id="subject" class="input" type="text" placeholder="Short title of your issue" />
+                <div id="subjectError" class="error"></div>
+              </div>
+              <div class="field">
+                <label class="label" for="message">Issue Description</label>
+                <textarea id="message" class="textarea" placeholder="Describe your issue in detail..."></textarea>
+                <div id="messageError" class="error"></div>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <button id="submitBtn" class="btn btn--primary" type="submit">Submit Request</button>
+                <div id="formError" class="error"></div>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <aside class="panel">
+          <div class="panel__head">
+            <h2 class="panel__title">My Consultations</h2>
+          </div>
+          <div id="consultations" class="panel__body list"></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> RaviMart</p>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+  <script src="./consult.js" defer></script>
+</body>
+</html>

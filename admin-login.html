@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Login | RaviMart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles-admin.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .admin-login-container {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .admin-login-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.03)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.03)"/><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.03)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+      pointer-events: none;
+    }
+
+    .admin-login-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1), 0 10px 20px rgba(0, 0, 0, 0.05);
+      width: 100%;
+      max-width: 480px;
+      padding: 48px;
+      position: relative;
+      z-index: 1;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .admin-login-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .admin-login-logo {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--admin-primary) 0%, var(--admin-primary-dark) 100%);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      box-shadow: 0 8px 24px rgba(79, 70, 229, 0.3);
+    }
+
+    .admin-login-logo i {
+      font-size: 36px;
+      color: white;
+    }
+
+    .admin-login-title {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--admin-text-primary);
+      margin: 0 0 8px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .admin-login-subtitle {
+      font-size: 16px;
+      color: var(--admin-text-secondary);
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .admin-login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .admin-form-group {
+      position: relative;
+    }
+
+    .admin-form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--admin-text-primary);
+      margin-bottom: 8px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .admin-form-input {
+      width: 100%;
+      padding: 16px 20px 16px 52px;
+      border: 2px solid var(--admin-border);
+      border-radius: 12px;
+      font-size: 16px;
+      font-family: 'Poppins', sans-serif;
+      background: white;
+      transition: all 0.3s ease;
+      outline: none;
+    }
+
+    .admin-form-input:focus {
+      border-color: var(--admin-primary);
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .admin-form-icon {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--admin-text-muted);
+      font-size: 18px;
+      pointer-events: none;
+      transition: color 0.3s ease;
+    }
+
+    .admin-form-input:focus + .admin-form-icon {
+      color: var(--admin-primary);
+    }
+
+    .admin-form-error {
+      color: var(--admin-error);
+      font-size: 13px;
+      margin-top: 6px;
+      font-family: 'Poppins', sans-serif;
+      display: none;
+    }
+
+    .admin-form-error.show {
+      display: block;
+    }
+
+    .admin-login-alert {
+      background: rgba(239, 68, 68, 0.1);
+      color: var(--admin-error);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      font-family: 'Poppins', sans-serif;
+      display: none;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .admin-login-alert.show {
+      display: flex;
+    }
+
+    .admin-login-alert i {
+      font-size: 20px;
+    }
+
+    .admin-login-button {
+      background: linear-gradient(135deg, var(--admin-primary) 0%, var(--admin-primary-dark) 100%);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 18px 32px;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 24px rgba(79, 70, 229, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .admin-login-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(79, 70, 229, 0.4);
+    }
+
+    .admin-login-button:active {
+      transform: translateY(0);
+    }
+
+    .admin-login-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .admin-login-button:hover::before {
+      left: 100%;
+    }
+
+    .admin-login-footer {
+      text-align: center;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--admin-border);
+    }
+
+    .admin-login-footer-text {
+      font-size: 14px;
+      color: var(--admin-text-secondary);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .admin-login-footer-link {
+      color: var(--admin-primary);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .admin-login-footer-link:hover {
+      color: var(--admin-primary-dark);
+    }
+
+    .admin-login-loading {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .admin-login-loading.show {
+      display: flex;
+    }
+
+    .admin-login-spinner {
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top: 2px solid white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 640px) {
+      .admin-login-card {
+        padding: 32px 24px;
+        margin: 16px;
+      }
+      
+      .admin-login-title {
+        font-size: 28px;
+      }
+      
+      .admin-form-input {
+        padding: 14px 18px 14px 48px;
+        font-size: 15px;
+      }
+    }
+
+    .header, .footer {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-login-container">
+    <div class="admin-login-card">
+      <div class="admin-login-header">
+        <div class="admin-login-logo">
+          <i class="fas fa-bolt"></i>
+        </div>
+        <h1 class="admin-login-title">Admin Login</h1>
+        <p class="admin-login-subtitle">Secure access to RaviMart Admin Dashboard</p>
+      </div>
+
+      <div id="formError" class="admin-login-alert">
+        <i class="fas fa-exclamation-circle"></i>
+        <span id="errorMessage"></span>
+      </div>
+
+      <form id="adminLoginForm" class="admin-login-form" novalidate>
+        <div class="admin-form-group">
+          <label class="admin-form-label" for="email">Admin Email</label>
+          <input 
+            id="email" 
+            name="email" 
+            class="admin-form-input" 
+            type="email" 
+            placeholder="admin@ravimart.example" 
+            autocomplete="email" 
+            required 
+          />
+          <i class="fas fa-envelope admin-form-icon"></i>
+          <div class="admin-form-error" id="emailError"></div>
+        </div>
+
+        <div class="admin-form-group">
+          <label class="admin-form-label" for="password">Password</label>
+          <input 
+            id="password" 
+            name="password" 
+            class="admin-form-input" 
+            type="password" 
+            placeholder="Enter your password" 
+            autocomplete="current-password" 
+            required 
+          />
+          <i class="fas fa-lock admin-form-icon"></i>
+          <div class="admin-form-error" id="passwordError"></div>
+        </div>
+
+        <button type="submit" class="admin-login-button">
+          <span class="admin-login-button-text">Sign In</span>
+          <div class="admin-login-loading">
+            <div class="admin-login-spinner"></div>
+            <span>Signing in...</span>
+          </div>
+        </button>
+      </form>
+
+      <div class="admin-login-footer">
+        <p class="admin-login-footer-text">
+          Protected by <strong>RaviMart Security</strong> | 
+          <a href="./index.html" class="admin-login-footer-link">Back to Store</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('adminLoginForm');
+      const submitBtn = form.querySelector('.admin-login-button');
+      const buttonText = submitBtn.querySelector('.admin-login-button-text');
+      const loadingState = submitBtn.querySelector('.admin-login-loading');
+      const errorAlert = document.getElementById('formError');
+      const errorMessage = document.getElementById('errorMessage');
+
+      function validateEmail(email) {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+      }
+
+      function showError(fieldId, message) {
+        const field = document.getElementById(fieldId);
+        const errorDiv = document.getElementById(fieldId + 'Error');
+        errorDiv.textContent = message;
+        errorDiv.classList.add('show');
+        field.style.borderColor = 'var(--admin-error)';
+      }
+
+      function clearError(fieldId) {
+        const field = document.getElementById(fieldId);
+        const errorDiv = document.getElementById(fieldId + 'Error');
+        errorDiv.classList.remove('show');
+        field.style.borderColor = 'var(--admin-border)';
+      }
+
+      function showAlert(message) {
+        errorMessage.textContent = message;
+        errorAlert.classList.add('show');
+      }
+
+      function hideAlert() {
+        errorAlert.classList.remove('show');
+      }
+
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        clearError('email');
+        clearError('password');
+        hideAlert();
+
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+
+        let isValid = true;
+
+        if (!email) {
+          showError('email', 'Email is required');
+          isValid = false;
+        } else if (!validateEmail(email)) {
+          showError('email', 'Please enter a valid email address');
+          isValid = false;
+        }
+
+        if (!password) {
+          showError('password', 'Password is required');
+          isValid = false;
+        } else if (password.length < 6) {
+          showError('password', 'Password must be at least 6 characters');
+          isValid = false;
+        }
+
+        if (!isValid) return;
+
+        buttonText.style.display = 'none';
+        loadingState.classList.add('show');
+        submitBtn.disabled = true;
+
+        try {
+          const response = await fetch('/api/admin/login', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            credentials: 'include',
+            body: JSON.stringify({ email, password })
+          });
+
+          if (response.ok) {
+            const data = await response.json();
+            localStorage.setItem('adminToken', 'authenticated');
+            localStorage.setItem('adminEmail', email);
+            localStorage.setItem('adminName', data.name);
+            window.location.href = './admin-dashboard.html';
+          } else {
+            const errorData = await response.json();
+            showAlert(errorData.message || 'Invalid email or password. Please try again.');
+          }
+        } catch (error) {
+          showAlert('Login failed. Please check your connection and try again.');
+        } finally {
+          buttonText.style.display = 'block';
+          loadingState.classList.remove('show');
+          submitBtn.disabled = false;
+        }
+      });
+
+      document.getElementById('email').addEventListener('input', function() {
+        clearError('email');
+        hideAlert();
+      });
+
+      document.getElementById('password').addEventListener('input', function() {
+        clearError('password');
+        hideAlert();
+      });
+    });
+  </script>
+</body>
+</html>

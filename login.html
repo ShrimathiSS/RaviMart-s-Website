@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login | RaviMart</title>
+  <meta name="description" content="Login to your RaviMart account to continue shopping." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles-unified.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .auth { display: grid; place-items: center; min-height: calc(100vh - 140px); padding: var(--spacing-2xl) var(--spacing); background: var(--gradient-soft); }
+    .card--auth { width: 100%; max-width: 480px; padding: var(--spacing-2xl); text-align: center; background: var(--white); border-radius: var(--radius-xl); box-shadow: var(--shadow-xl); border: 1px solid var(--gray-200); }
+    .field { display: flex; flex-direction: column; gap: var(--spacing-sm); margin-bottom: var(--spacing); text-align: left; }
+    .label { font-weight: 600; font-size: 14px; color: var(--gray-700); margin-bottom: var(--spacing-xs); }
+    .input { padding: var(--spacing-sm) var(--spacing); border: 2px solid var(--gray-200); border-radius: var(--radius); background: var(--white); font-size: 14px; transition: all 0.2s ease; width: 100%; }
+    .input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1); outline: none; }
+    .alert { background: var(--error-light); color: var(--error); border: 1px solid var(--error); padding: var(--spacing); border-radius: var(--radius); margin-bottom: var(--spacing); font-size: 14px; display: none; }
+    .alert.show { display: block; }
+    .form-actions { display: flex; gap: var(--spacing); align-items: center; justify-content: space-between; margin-top: var(--spacing); }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="./index.html">
+        <i class="fas fa-bolt"></i> RaviMart
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./index.html" class="nav__link">
+          <i class="fas fa-home"></i> Home
+        </a>
+        <a href="./shop.html" class="nav__link">
+          <i class="fas fa-shopping-bag"></i> Shop
+        </a>
+        <span class="nav__link is-active">
+          <i class="fas fa-sign-in-alt"></i> Login
+        </span>
+        <a href="./register.html" class="nav__link nav__cta">
+          <i class="fas fa-user-plus"></i> Register
+        </a>
+      </nav>
+      <button class="nav__toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="auth">
+    <div class="card card--auth">
+      <div class="text-center mb-4">
+        <i class="fas fa-user-circle" style="font-size: 48px; color: var(--primary); margin-bottom: var(--spacing);"></i>
+        <h1 class="section__title">Welcome Back</h1>
+        <p class="text-gray-500">Login to continue to your account</p>
+      </div>
+
+      <div id="formError" class="alert" role="alert"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label class="label" for="email">Email Address</label>
+          <input 
+            id="email" 
+            name="email" 
+            class="input" 
+            type="email" 
+            placeholder="you@example.com" 
+            autocomplete="email" 
+            required 
+          />
+          <div id="emailError" class="text-red-500 text-sm mt-1"></div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="password">Password</label>
+          <input 
+            id="password" 
+            name="password" 
+            class="input" 
+            type="password" 
+            placeholder="Enter your password" 
+            autocomplete="current-password" 
+            required 
+          />
+          <div id="passwordError" class="text-red-500 text-sm mt-1"></div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn--primary btn--lg w-full" id="submitBtn">
+            <i class="fas fa-sign-in-alt mr-2"></i> Sign In
+          </button>
+        </div>
+      </form>
+
+      <div class="text-center mt-4">
+        <p class="text-gray-500">Don't have an account?</p>
+        <a href="./register.html" class="text-primary font-semibold hover:underline">
+          Create Account
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p> 2024 RaviMart</p>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/policies">Policies</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+  <script src="./login.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ticket Details | RaviMart</title>
+
+<link rel="stylesheet" href="./styles-unified.css">
+
+<style>
+.ticket-card{
+  background:#fff;
+  padding:25px;
+  border-radius:10px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.06);
+}
+
+.ticket-card h2{
+  margin-bottom:20px;
+  font-size:22px;
+}
+
+.ticket-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 0;
+  border-bottom:1px solid #eee;
+}
+
+.ticket-row span{
+  color:#666;
+  font-size:14px;
+}
+
+.ticket-row strong{
+  font-weight:600;
+}
+
+.ticket-row p{
+  margin:0;
+}
+
+.badge{
+  padding:5px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:600;
+  color:#fff;
+}
+
+.badge--pending{background:#ff9f1a;}
+.badge--under-review{background:#1e90ff;}
+.badge--solved{background:#28a745;}
+
+.error{
+  color:red;
+  font-weight:500;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:#f5f7fb;
+  color:#333;
+}
+
+.container{
+  max-width:1000px;
+  margin:auto;
+  padding:24px;
+}
+
+h1{
+  font-size:28px;
+  margin-bottom:24px;
+}
+
+.ticket-card{
+  background:#fff;
+  padding:24px;
+  border-radius:10px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.06);
+  margin-bottom:20px;
+}
+
+.ticket-row{
+  display:flex;
+  justify-content:space-between;
+  padding:10px 0;
+  border-bottom:1px solid #eee;
+}
+
+.ticket-row:last-child{
+  border-bottom:none;
+}
+
+.label{
+  font-weight:600;
+  color:#555;
+}
+
+.value{
+  color:#333;
+}
+
+.message-box{
+  background:#f8f9fa;
+  padding:14px;
+  border-radius:6px;
+  margin-top:6px;
+}
+
+.admin-reply{
+  margin-top:18px;
+  padding:16px;
+  background:#eef6ff;
+  border-left:4px solid #1e90ff;
+  border-radius:6px;
+}
+
+.badge{
+  padding:4px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:600;
+  color:#fff;
+}
+
+.badge--pending{
+  background:#ff9f1a;
+}
+
+.badge--under-review{
+  background:#1e90ff;
+}
+
+.badge--solved{
+  background:#28a745;
+}
+
+.header{
+  background:#fff;
+  padding:16px 0;
+  box-shadow:0 2px 6px rgba(0,0,0,0.05);
+  margin-bottom:24px;
+}
+
+.header__inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  max-width:1200px;
+  margin:auto;
+  padding:0 16px;
+}
+
+.brand{
+  font-weight:700;
+  font-size:24px;
+  color:#1e90ff;
+  text-decoration:none;
+}
+
+.nav{
+  display:flex;
+  gap:16px;
+}
+
+.nav__link{
+  text-decoration:none;
+  color:#333;
+  font-weight:500;
+}
+
+.nav__link.is-active{
+  color:#1e90ff;
+}
+
+@media(max-width:768px){
+
+  .ticket-row{
+    flex-direction:column;
+    gap:4px;
+  }
+
+  h1{
+    font-size:22px;
+  }
+
+  .nav{
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+<header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="./index.html">RaviMart</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./index.html" class="nav__link">
+          <i class="fas fa-home"></i> Home
+        </a>
+        <a href="./shop.html" class="nav__link">
+          <i class="fas fa-shopping-bag"></i> Shop
+        </a>
+        <span class="nav__link is-active">
+          <i class="fas fa-shopping-cart"></i> Cart <span id="cartCount" class="badge">0</span>
+        </span>
+        <a href="./consultation-tickets.html" class="nav__link">
+          <i class="fas fa-comments"></i> Consultation Tickets
+        </a>
+        <a href="./login.html" class="nav__link">
+          <i class="fas fa-sign-in-alt"></i> Login
+        </a>
+      </nav>
+      <button class="nav__toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+
+<main>
+
+<div class="container">
+
+<h1>Ticket Details</h1>
+
+<div id="ticketDetails">
+
+<div class="ticket-card">
+
+<div class="ticket-row">
+<span class="label">Ticket ID</span>
+<span class="value">Loading...</span>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</main>
+
+
+<script src="./consultation-ticket-details.js" defer></script>
+
+</body>
+</html>

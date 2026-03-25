@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Tickets | RaviMart</title>
+<link rel="stylesheet" href="./styles-unified.css">
+<style>
+  body { font-family: 'Inter', sans-serif; background: #f8f9fa; color: #333; }
+  h1 { font-size: 28px; margin-bottom: 24px; }
+  .container { max-width: 1000px; margin: 0 auto; padding: 24px; }
+  .orders { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+  .orders th, .orders td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #e0e0e0; }
+  .orders th { background: #f1f3f5; font-weight: 600; color: #555; }
+  .orders tbody tr:hover { background: #f9f9f9; transition: background 0.2s; }
+  .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #fff; }
+  .badge--pending { background: #ff9f1a; }
+  .badge--under-review { background: #1e90ff; }
+  .badge--solved { background: #28a745; }
+  a.ticket-link { color: #1e90ff; text-decoration: none; font-weight: 500; }
+  a.ticket-link:hover { text-decoration: underline; }
+  .header { background: #fff; padding: 16px 0; box-shadow: 0 2px 6px rgba(0,0,0,0.05); margin-bottom: 24px; }
+  .header__inner { display: flex; align-items: center; justify-content: space-between; max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+  .brand { font-weight: 700; font-size: 24px; color: #1e90ff; text-decoration: none; }
+  .nav { display: flex; gap: 16px; }
+  .nav__link { text-decoration: none; color: #333; font-weight: 500; }
+  .nav__link.is-active { color: #1e90ff; }
+  @media(max-width:768px){
+    .orders th, .orders td { padding: 10px 8px; font-size: 13px; }
+    h1 { font-size: 22px; }
+    .nav { flex-wrap: wrap; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="./index.html">RaviMart</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./index.html" class="nav__link">
+          <i class="fas fa-home"></i> Home
+        </a>
+        <a href="./shop.html" class="nav__link">
+          <i class="fas fa-shopping-bag"></i> Shop
+        </a>
+        <span class="nav__link is-active">
+          <i class="fas fa-shopping-cart"></i> Cart <span id="cartCount" class="badge">0</span>
+        </span>
+        <a href="./consultation-tickets.html" class="nav__link">
+          <i class="fas fa-comments"></i> Consultation Tickets
+        </a>
+        <a href="./login.html" class="nav__link">
+          <i class="fas fa-sign-in-alt"></i> Login
+        </a>
+      </nav>
+      <button class="nav__toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+<main class="dash">
+  <div class="container">
+    <h1>My Consultation Tickets</h1>
+    <table class="orders">
+      <thead>
+        <tr>
+          <th>Ticket ID</th>
+          <th>Order ID</th>
+          <th>Subject</th>
+          <th>Status</th>
+          <th>Created At</th>
+        </tr>
+      </thead>
+      <tbody id="ticketsBody"></tbody>
+    </table>
+  </div>
+</main>
+
+<script src="./consultation-tickets.js" defer></script>
+</body>
+</html>

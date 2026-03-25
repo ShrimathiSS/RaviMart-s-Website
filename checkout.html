@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout | RaviMart</title>
+  <meta name="description" content="Complete your purchase at RaviMart." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles-unified.css" />
+  <style>
+    .checkout { padding: 24px 0; }
+    .layout { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; }
+    .panel { border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; overflow: hidden; }
+    .panel__head { display: flex; align-items: center; justify-content: space-between; padding: 12px; border-bottom: 1px solid #e2e8f0; }
+    .panel__title { font-weight: 600; margin: 0; font-size: 16px; }
+    .panel__body { padding: 12px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+    .label { font-weight: 600; font-size: 14px; }
+    .input, .select { padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; }
+    .input:focus, .select:focus { border-color: #0ea5e9; box-shadow: 0 0 0 3px rgba(14,165,233,0.2); outline: none; }
+    .error { color: #b91c1c; font-size: 13px; }
+
+    .pay-tabs { display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .tab { padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 999px; cursor: pointer; }
+    .tab.active { background: #0ea5e9; color: #fff; border-color: #0ea5e9; }
+    .pay-panel { display: none; }
+    .pay-panel.active { display: block; }
+
+    .qr { width: 180px; height: 180px; border-radius: 12px; background: repeating-linear-gradient(45deg, #0ea5e9, #0ea5e9 10px, #38bdf8 10px, #38bdf8 20px); }
+
+    .summary { display: flex; flex-direction: column; gap: 8px; }
+    .row { display: flex; align-items: center; justify-content: space-between; }
+    .total { font-weight: 700; font-size: 18px; }
+
+    @media (max-width: 900px){ .layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="./index.html">RaviMart</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./index.html" class="nav__link">Home</a>
+        <a href="./shop.html" class="nav__link">Shop</a>
+        <a href="./cart.html" class="nav__link">Cart</a>
+      </nav>
+      <button class="nav__toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main class="checkout">
+    <div class="container">
+      <h1 class="section__title" style="margin:0 0 12px;">Checkout</h1>
+      
+      <div id="userInfo" class="panel" style="margin-bottom: 16px; display: none;">
+        <div class="panel__body">
+          <div class="row">
+            <span id="userStatus">Checking authentication...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="layout">
+        <section class="panel">
+          <div class="panel__head">
+            <h2 class="panel__title">Delivery Address</h2>
+          </div>
+          <div class="panel__body">
+            <form id="addressForm" novalidate>
+              <div class="grid-2">
+                <div class="field">
+                  <label class="label" for="name">Full Name</label>
+                  <input id="name" class="input" type="text" autocomplete="name" required />
+                  <div id="nameError" class="error"></div>
+                </div>
+                <div class="field">
+                  <label class="label" for="phone">Phone</label>
+                  <input id="phone" class="input" type="tel" autocomplete="tel" required />
+                  <div id="phoneError" class="error"></div>
+                </div>
+              </div>
+              <div class="field">
+                <label class="label" for="addr1">Address Line 1</label>
+                <input id="addr1" class="input" type="text" autocomplete="address-line1" required />
+                <div id="addr1Error" class="error"></div>
+              </div>
+              <div class="field">
+                <label class="label" for="addr2">Address Line 2 (optional)</label>
+                <input id="addr2" class="input" type="text" autocomplete="address-line2" />
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label class="label" for="city">City</label>
+                  <input id="city" class="input" type="text" autocomplete="address-level2" required />
+                  <div id="cityError" class="error"></div>
+                </div>
+                <div class="field">
+                  <label class="label" for="state">State</label>
+                  <input id="state" class="input" type="text" autocomplete="address-level1" required />
+                  <div id="stateError" class="error"></div>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label class="label" for="pincode">PIN Code</label>
+                  <input id="pincode" class="input" type="text" inputmode="numeric" pattern="\d{6}" required />
+                  <div id="pincodeError" class="error"></div>
+                </div>
+                <div class="field">
+                  <label class="label" for="email">Email (for invoice)</label>
+                  <input id="email" class="input" type="email" autocomplete="email" required />
+                  <div id="emailError" class="error"></div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <aside class="panel">
+          <div class="panel__head">
+            <h2 class="panel__title">Order Summary</h2>
+          </div>
+          <div class="panel__body summary">
+            <div class="row"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+            <div class="row"><span>Tax (18%)</span><span id="tax">₹0</span></div>
+            <div class="row"><span>Shipping</span><span id="shipping">₹0</span></div>
+            <div class="row total"><span>Total</span><span id="total">₹0</span></div>
+          </div>
+        </aside>
+      </div>
+
+      <section class="panel" style="margin-top:16px;">
+        <div class="panel__head">
+          <h2 class="panel__title">Payment</h2>
+        </div>
+        <div class="panel__body">
+          <div class="pay-tabs" role="tablist">
+            <button class="tab active" data-tab="upi" role="tab" aria-selected="true">UPI</button>
+            <button class="tab" data-tab="card" role="tab" aria-selected="false">Card</button>
+            <button class="tab" data-tab="cod" role="tab" aria-selected="false">Cash on Delivery</button>
+            <button class="tab" data-tab="qr" role="tab" aria-selected="false">QR</button>
+          </div>
+
+          <div id="pay_upi" class="pay-panel active" role="tabpanel" aria-labelledby="UPI">
+            <div class="field">
+              <label class="label" for="upiId">UPI ID</label>
+              <input id="upiId" class="input" type="text" placeholder="name@bank" />
+              <div id="upiError" class="error"></div>
+            </div>
+          </div>
+
+          <div id="pay_card" class="pay-panel" role="tabpanel" aria-labelledby="Card">
+            <div class="grid-2">
+              <div class="field" style="grid-column: span 2;">
+                <label class="label" for="cardNumber">Card Number</label>
+                <input id="cardNumber" class="input" type="text" inputmode="numeric" placeholder="4111 1111 1111 1111" />
+                <div id="cardNumberError" class="error"></div>
+              </div>
+              <div class="field">
+                <label class="label" for="expiry">Expiry (MM/YY)</label>
+                <input id="expiry" class="input" type="text" inputmode="numeric" placeholder="12/28" />
+                <div id="expiryError" class="error"></div>
+              </div>
+              <div class="field">
+                <label class="label" for="cvv">CVV</label>
+                <input id="cvv" class="input" type="password" inputmode="numeric" placeholder="123" />
+                <div id="cvvError" class="error"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="pay_qr" class="pay-panel" role="tabpanel" aria-labelledby="QR">
+            <p class="small">Scan the QR code with your UPI app and click Mark as Paid.</p>
+            <div class="qr" aria-hidden="true"></div>
+            <div style="margin-top:10px;">
+              <button id="qrPaid" class="btn">Mark as Paid</button>
+            </div>
+          </div>
+
+          <div id="pay_cod" class="pay-panel" role="tabpanel" aria-labelledby="Cash on Delivery">
+            <div class="field">
+              <label class="label">Payment Method</label>
+              <div style="padding: 8px; background: #f8f9fa; border-radius: 8px; border: 1px solid #e9ecef;">
+                <p style="margin: 0; font-weight: 600; color: #2d3748;">💵 Cash on Delivery</p>
+                <p style="margin: 4px 0 0 0; font-size: 14px; color: #6c757d;">Pay cash when your order is delivered</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 12px; display:flex; gap:8px; align-items:center;">
+            <button id="payNow" class="btn btn--primary">Pay Now</button>
+            <div id="payError" class="error"></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> RaviMart</p>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/policies">Policies</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+  <script src="./checkout.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Track Order | RaviMart</title>
+  <meta name="description" content="Track your RaviMart order status in real time." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles-unified.css" />
+  <style>
+    .track { padding: 24px 0; }
+    .panel { border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; overflow: hidden; }
+    .panel__head { display:flex; align-items:center; justify-content:space-between; padding:12px; border-bottom:1px solid #e2e8f0; }
+    .panel__body { padding: 12px; }
+    .section__title { margin: 0 0 8px; }
+
+    .lookup { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    .input { padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; }
+    .input:focus { border-color:#0ea5e9; box-shadow:0 0 0 3px rgba(14,165,233,0.2); outline:none; }
+
+    .timeline { display:flex; align-items:flex-start; gap: 12px; }
+    .steps { display:flex; flex-direction:column; gap: 16px; position:relative; }
+    .steps::before { content:""; position:absolute; left:10px; top:6px; bottom:6px; width:2px; background:#e2e8f0; }
+    .step { display:flex; gap:12px; align-items:flex-start; }
+    .dot { width:20px; height:20px; border-radius:999px; border:2px solid #94a3b8; background:#fff; position:relative; z-index:1; }
+    .step.done .dot { background:#0ea5e9; border-color:#0ea5e9; }
+    .step.current .dot { background:#38bdf8; border-color:#0ea5e9; box-shadow:0 0 0 4px rgba(14,165,233,0.2); }
+    .label { font-weight:600; }
+    .meta { color:#64748b; font-size:14px; }
+
+    .summary { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:12px; }
+    .box { border:1px solid #e2e8f0; border-radius:10px; padding:10px; }
+    @media (max-width: 700px){ .summary { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="./index.html">RaviMart</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./index.html" class="nav__link">Home</a>
+        <a href="./shop.html" class="nav__link">Shop</a>
+        <a href="./customer.html" class="nav__link">Dashboard</a>
+      </nav>
+      <button class="nav__toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main class="track">
+    <div class="container">
+      <h1 class="section__title">Track your order</h1>
+      <div class="panel" style="margin-bottom:12px;">
+        <div class="panel__body">
+          <div class="lookup">
+            <input id="orderInput" class="input" type="text" placeholder="Enter Order ID" />
+            <button id="findBtn" class="btn">Find</button>
+            <div id="lookupError" class="error"></div>
+          </div>
+        </div>
+      </div>
+
+      <section class="panel">
+        <div class="panel__head">
+          <div>
+            <div class="meta">Order ID</div>
+            <div id="orderId" class="label">—</div>
+          </div>
+          <div>
+            <div class="meta">Updated</div>
+            <div id="updatedAt">—</div>
+          </div>
+        </div>
+        <div class="panel__body">
+          <div class="summary" style="margin-bottom:12px;">
+            <div class="box">
+              <div class="meta">Customer</div>
+              <div id="custName">—</div>
+              <div id="custAddr" class="meta">—</div>
+            </div>
+            <div class="box">
+              <div class="meta">Total</div>
+              <div id="total">₹0</div>
+              <div id="status" class="meta">—</div>
+            </div>
+          </div>
+
+          <div class="timeline">
+            <div class="steps" id="steps">
+              <!-- steps injected here -->
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> RaviMart</p>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+  <script src="./tracking.js" defer></script>
+</body>
+</html>

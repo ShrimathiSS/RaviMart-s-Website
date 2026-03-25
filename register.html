@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Register | RaviMart</title>
+  <meta name="description" content="Create your RaviMart account to shop electricals, hardware, tools, and accessories." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles-unified.css" />
+  <style>
+    .auth { display: grid; place-items: center; padding: 40px 16px; }
+    .card--auth { width: 100%; max-width: 440px; padding: 20px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .label { font-weight: 600; font-size: 14px; }
+    .input { padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 10px; outline: none; }
+    .input:focus { border-color: #0ea5e9; box-shadow: 0 0 0 3px rgba(14,165,233,0.2); }
+    .error { color: #b91c1c; font-size: 13px; }
+    .form-actions { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-top: 8px; }
+    .small { font-size: 13px; color: #64748b; }
+    .alert { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; padding: 10px; border-radius: 8px; margin-bottom: 12px; display: none; }
+    .success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 10px; border-radius: 8px; margin-bottom: 12px; display: none; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="./index.html">RaviMart</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./index.html" class="nav__link">Home</a>
+        <a href="./login.html" class="nav__link">Login</a>
+        <span class="nav__link is-active">Register</span>
+      </nav>
+      <button class="nav__toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main class="auth">
+    <div class="card card--auth">
+      <h1 class="section__title" style="margin-bottom: 8px;">Create your account</h1>
+      <p class="small" style="margin-top:0;">Shop electricals, hardware, tools and more.</p>
+
+      <div id="formError" class="alert" role="alert"></div>
+      <div id="formSuccess" class="success" role="status"></div>
+
+      <form id="registerForm" novalidate>
+        <div class="field">
+          <label class="label" for="name">Name</label>
+          <input id="name" name="name" class="input" type="text" placeholder="Your full name" autocomplete="name" required />
+          <div class="error" id="nameError"></div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="email">Email</label>
+          <input id="email" name="email" class="input" type="email" placeholder="you@example.com" autocomplete="email" required />
+          <div class="error" id="emailError"></div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="password">Password</label>
+          <input id="password" name="password" class="input" type="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required />
+          <div class="error" id="passwordError"></div>
+        </div>
+
+        <div class="form-actions">
+          <button id="submitBtn" class="btn btn--primary" type="submit">Create account</button>
+          <div class="small">Already have an account? <a href="./login.html">Login</a></div>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> RaviMart</p>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/policies">Policies</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+  <script src="./register.js" defer></script>
+</body>
+</html>

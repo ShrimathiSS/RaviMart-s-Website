@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin • Consultations | RaviMart</title>
+  <meta name="description" content="Handle customer consultations in RaviMart." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles-admin.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-dashboard">
+  <!-- Admin Sidebar -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="admin-sidebar-header">
+      <a href="./admin-dashboard.html" class="admin-brand">
+        <i class="fas fa-bolt"></i>
+        <span>RaviMart Admin</span>
+      </a>
+    </div>
+    
+    <nav class="admin-nav">
+      <a href="./admin-dashboard.html" class="admin-nav-item">
+        <i class="fas fa-tachometer-alt"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="./admin-products.html" class="admin-nav-item">
+        <i class="fas fa-box"></i>
+        <span>Products</span>
+      </a>
+      <a href="./admin-orders.html" class="admin-nav-item">
+        <i class="fas fa-shopping-cart"></i>
+        <span>Orders</span>
+      </a>
+      <a href="./admin-consultations.html" class="admin-nav-item active">
+        <i class="fas fa-comments"></i>
+        <span>Consultations</span>
+      </a>
+      <a href="./admin-reports.html" class="admin-nav-item">
+        <i class="fas fa-chart-bar"></i>
+        <span>Reports</span>
+      </a>
+      <a href="#" class="admin-nav-item admin-nav-logout" onclick="AdminAuth.logout()">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Admin Main Content -->
+  <main class="admin-main">
+    <header class="admin-header">
+      <h1 class="admin-title">Consultations Management</h1>
+      <div class="admin-actions">
+        <button class="admin-btn" onclick="refreshConsultations()">
+          <i class="fas fa-sync-alt"></i>
+          <span>Refresh</span>
+        </button>
+        <button class="admin-btn admin-btn--primary" onclick="exportConsultations()">
+          <i class="fas fa-download"></i>
+          <span>Export</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <!-- Search and Filters -->
+      <div class="admin-card">
+        <div class="admin-card-body">
+          <div style="display: flex; gap: var(--admin-spacing); margin-bottom: var(--admin-spacing);">
+            <input type="text" id="searchInput" placeholder="Search consultations..." style="flex: 1; padding: var(--admin-spacing-sm); border: 1px solid var(--admin-border); border-radius: var(--admin-radius);">
+            <select id="statusFilter" style="padding: var(--admin-spacing-sm); border: 1px solid var(--admin-border); border-radius: var(--admin-radius);">
+              <option value="">All Status</option>
+              <option value="Pending">Pending</option>
+              <option value="Under Review">In Progress</option>
+            </select>
+            <button class="admin-btn" onclick="filterConsultations()">
+              <i class="fas fa-filter"></i>
+              <span>Filter</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Consultations List -->
+      <div class="admin-card">
+        <div class="admin-card-body">
+          <div class="consultations-board" id="consultationsBoard">
+            <!-- Pending Column -->
+            <div class="consultations-column" data-status="Pending">
+              <div class="column-header">
+                <h3>Pending Consultations</h3>
+                <span class="column-count" id="pendingCount">0</span>
+              </div>
+              <div class="column-items" id="pendingItems">
+                <!-- Pending consultations will be loaded here -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Reply Modal -->
+  <div class="consultation-reply-modal" id="replyModal">
+    <div class="consultation-reply-content">
+      <div class="consultation-reply-header">
+        <h3>Reply to Consultation</h3>
+      </div>
+      <div class="consultation-reply-body">
+        <textarea class="consultation-reply-textarea" id="replyMessage" placeholder="Type your reply here..."></textarea>
+      </div>
+      <div class="consultation-reply-actions">
+        <button class="consultation-reply-cancel" onclick="closeReplyModal()">Cancel</button>
+        <button class="consultation-reply-send" onclick="sendReply()">Send Reply</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./admin-auth.js"></script>
+  <script src="./admin-consultations.js"></script>
+  <script>
+    // Initialize consultations page
+    document.addEventListener('DOMContentLoaded', function() {
+      // Load initial consultations
+      if (typeof refreshConsultations === 'function') {
+        refreshConsultations();
+      }
+      
+      // Setup search and filter handlers
+      document.getElementById('searchInput').addEventListener('input', filterConsultations);
+      document.getElementById('statusFilter').addEventListener('change', filterConsultations);
+    });
+
+    // Export consultations
+    function exportConsultations() {
+      try {
+        const consultations = Array.from(document.querySelectorAll('.admin-consultations .item')).map(item => {
+          const consultation = {
+            subject: item.querySelector('.title')?.textContent,
+            status: item.querySelector('.select')?.value,
+            customer: item.querySelector('.meta')?.textContent,
+            message: item.querySelector('.message')?.textContent,
+            date: item.querySelector('.meta')?.textContent
+          };
+          return consultation;
+        });
+
+        if (consultations.length === 0) {
+          alert('No consultations to export');
+          return;
+        }
+
+        // Create CSV content
+        const headers = ['Subject', 'Status', 'Customer', 'Message', 'Date'];
+        const csvContent = [
+          headers.join(','),
+          ...consultations.map(c => [
+            `"${c.subject || ''}"`,
+            `"${c.status || ''}"`,
+            `"${c.customer || ''}"`,
+            `"${(c.message || '').replace(/"/g, '""')}"`,
+            `"${c.date || ''}"`
+          ].join(','))
+        ].join('\n');
+
+        // Create and download CSV file
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        const url = URL.createObjectURL(blob);
+        link.setAttribute('href', url);
+        link.setAttribute('download', `consultations_${new Date().toISOString().split('T')[0]}.csv`);
+        link.style.visibility = 'hidden';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        
+        alert(`Exported ${consultations.length} consultations successfully!`);
+      } catch (error) {
+        console.error('Export error:', error);
+        alert('Failed to export consultations');
+      }
+    }
+
+    // Filter consultations (client-side filtering for demo)
+    function filterConsultations() {
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+      const status = document.getElementById('statusFilter').value;
+      
+      const items = document.querySelectorAll('.admin-consultations .item');
+      items.forEach(item => {
+        const subject = item.querySelector('.title')?.textContent.toLowerCase() || '';
+        const customer = item.querySelector('.meta')?.textContent.toLowerCase() || '';
+        const itemStatus = item.querySelector('.select')?.value || '';
+        
+        const matchesSearch = !searchTerm || subject.includes(searchTerm) || customer.includes(searchTerm);
+        const matchesStatus = !status || itemStatus === status;
+        
+        item.style.display = matchesSearch && matchesStatus ? 'block' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

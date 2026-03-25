@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Profile | RaviMart</title>
+  <meta name="description" content="View and edit your RaviMart profile." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles-unified.css" />
+  <style>
+    .page { padding: 24px 0; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="./index.html">RaviMart</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./index.html" class="nav__link">Home</a>
+        <a href="./shop.html" class="nav__link">Shop</a>
+        <a href="./customer.html" class="nav__link">Dashboard</a>
+        <button id="logoutBtn" class="nav__link btn" style="border:none;">Logout</button>
+      </nav>
+      <button class="nav__toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <h1 class="section__title" style="margin:0 0 12px;">My Profile</h1>
+      <section class="panel">
+        <div class="panel__head">
+          <h2 class="panel__title">Account</h2>
+          <div class="toolbar">
+            <button id="refreshProfile" class="btn">Refresh</button>
+          </div>
+        </div>
+        <div class="panel__body">
+          <form id="profileForm">
+            <div class="grid" style="grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px;">
+              <div>
+                <label class="label" for="prof_name">Name</label>
+                <input id="prof_name" class="input" type="text" placeholder="Your name" />
+              </div>
+              <div>
+                <label class="label" for="prof_email">Email</label>
+                <input id="prof_email" class="input" type="email" placeholder="you@example.com" disabled />
+              </div>
+              <div>
+                <label class="label" for="addr_name">Address Name</label>
+                <input id="addr_name" class="input" type="text" placeholder="Home / Office" />
+              </div>
+              <div>
+                <label class="label" for="addr_phone">Phone</label>
+                <input id="addr_phone" class="input" type="text" placeholder="Phone" />
+              </div>
+              <div>
+                <label class="label" for="addr1">Address Line 1</label>
+                <input id="addr1" class="input" type="text" placeholder="Address line 1" />
+              </div>
+              <div>
+                <label class="label" for="addr2">Address Line 2</label>
+                <input id="addr2" class="input" type="text" placeholder="Address line 2" />
+              </div>
+              <div>
+                <label class="label" for="city">City</label>
+                <input id="city" class="input" type="text" placeholder="City" />
+              </div>
+              <div>
+                <label class="label" for="state">State</label>
+                <input id="state" class="input" type="text" placeholder="State" />
+              </div>
+              <div>
+                <label class="label" for="pincode">PIN Code</label>
+                <input id="pincode" class="input" type="text" placeholder="PIN Code" />
+              </div>
+            </div>
+            <div class="form-actions" style="margin-top:12px;">
+              <button id="saveProfile" type="button" class="btn btn--primary">Save Profile</button>
+              <div id="profileMsg" class="small" style="margin-left:8px;"></div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> RaviMart</p>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+  <script src="./profile.js" defer></script>
+</body>
+</html>

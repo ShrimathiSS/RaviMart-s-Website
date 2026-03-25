@@ -1,0 +1,190 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Order Successful | RaviMart</title>
+  <meta name="description" content="Your order has been placed successfully at RaviMart." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles-unified.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    
+    .success-container {
+      max-width: 600px;
+      margin: 80px auto;
+      padding: 40px;
+      text-align: center;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    .success-icon {
+      font-size: 80px;
+      color: #10b981;
+      margin-bottom: 20px;
+    }
+    .success-title {
+      font-size: 32px;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 16px;
+    }
+    .success-message {
+      font-size: 18px;
+      color: #6b7280;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+    .order-details {
+      background: #f9fafb;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 32px;
+      text-align: left;
+    }
+    .order-detail-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 16px;
+    }
+    .order-detail-label {
+      color: #6b7280;
+    }
+    .order-detail-value {
+      font-weight: 600;
+      color: #1f2937;
+    }
+    .action-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn--primary {
+      background: #0ea5e9;
+      color: white;
+    }
+    .btn--primary:hover {
+      background: #0284c7;
+    }
+    .btn--outline {
+      background: white;
+      color: #0ea5e9;
+      border: 2px solid #0ea5e9;
+    }
+    .btn--outline:hover {
+      background: #f0f9ff;
+    }
+    @media (max-width: 768px) {
+      .success-container {
+        margin: 40px 20px;
+        padding: 30px 20px;
+      }
+      .success-title {
+        font-size: 24px;
+      }
+      .action-buttons {
+        flex-direction: column;
+      }
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="./index.html">
+        <i class="fas fa-bolt"></i> RaviMart
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./index.html" class="nav__link">
+          <i class="fas fa-home"></i> Home
+        </a>
+        <a href="./shop.html" class="nav__link">
+          <i class="fas fa-shopping-bag"></i> Shop
+        </a>
+        <a href="./cart.html" class="nav__link">
+          <i class="fas fa-shopping-cart"></i> Cart <span id="cartCount" class="badge">0</span>
+        </a>
+      </nav>
+      <button class="nav__toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="success-container">
+      <div class="success-icon">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <h1 class="success-title">Order Successfully Placed!</h1>
+      <p class="success-message">
+        Thank you for your order! We've received your order and will start processing it right away. You'll receive a confirmation email shortly.
+      </p>
+      
+      <div class="order-details">
+        <div class="order-detail-item">
+          <span class="order-detail-label">Order ID:</span>
+          <span class="order-detail-value" id="orderId">Loading...</span>
+        </div>
+        <div class="order-detail-item">
+          <span class="order-detail-label">Order Date:</span>
+          <span class="order-detail-value" id="orderDate">Loading...</span>
+        </div>
+        <div class="order-detail-item">
+          <span class="order-detail-label">Payment Method:</span>
+          <span class="order-detail-value" id="paymentMethod">Loading...</span>
+        </div>
+        <div class="order-detail-item">
+          <span class="order-detail-label">Total Amount:</span>
+          <span class="order-detail-value" id="totalAmount">Loading...</span>
+        </div>
+      </div>
+
+      <div class="action-buttons">
+        <a href="./shop.html" class="btn btn--primary">
+          <i class="fas fa-shopping-bag"></i> Continue Shopping
+        </a>
+        <a href="./orders.html" class="btn btn--outline">
+          <i class="fas fa-user"></i> View Orders
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> RaviMart</p>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/policies">Policies</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+  <script src="./order-success.js" defer></script>
+</body>
+</html>

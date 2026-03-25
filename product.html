@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Product | RaviMart</title>
+  <meta name="description" content="Product details at RaviMart." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles-unified.css" />
+  <style>
+    .product { padding: 24px 0; }
+    .pgrid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; }
+    .gallery { display: grid; grid-template-columns: 96px 1fr; gap: 12px; }
+    .thumbs { display: flex; flex-direction: column; gap: 8px; }
+    .thumb { border: 1px solid #e2e8f0; border-radius: 10px; width: 96px; height: 96px; overflow: hidden; cursor: pointer; background:#f1f5f9; display:grid; place-items:center; color:#64748b; font-weight:600; }
+    .main { border: 1px solid #e2e8f0; border-radius: 12px; height: 360px; overflow: hidden; background:#f1f5f9; display:grid; place-items:center; color:#64748b; font-weight:700; font-size:20px; }
+    .pinfo { display: flex; flex-direction: column; gap: 10px; }
+    .pname { font-size: 22px; font-weight: 700; margin: 0; }
+    .pprice { font-size: 20px; font-weight: 700; }
+    .pstock .badge { margin-left: 6px; }
+    .pdesc { color: #475569; }
+    .qty { display: inline-flex; align-items: center; gap: 8px; }
+    .qty input { width: 64px; padding: 10px 12px; border:1px solid #cbd5e1; border-radius:10px; }
+    .act { display:flex; gap:10px; }
+
+    @media (max-width: 900px){ .pgrid { grid-template-columns: 1fr; } .gallery { grid-template-columns: 1fr; } .thumbs { flex-direction: row; } .thumb { width:72px; height:72px; } .main { height: 260px; } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="./index.html">RaviMart</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./index.html" class="nav__link">Home</a>
+        <a href="./shop.html" class="nav__link">Shop</a>
+        <a href="./login.html" class="nav__link">Login</a>
+        <a href="./register.html" class="nav__link nav__cta">Register</a>
+      </nav>
+      <button class="nav__toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main class="product">
+    <div class="container">
+      <div class="pgrid">
+        <section>
+          <div class="gallery">
+            <div id="thumbs" class="thumbs"></div>
+            <img id="main" class="main" alt="Product Image">Image</img>
+          </div>
+        </section>
+        <section class="pinfo">
+          <h1 id="pname" class="pname">Product</h1>
+          <div>
+            <span id="pprice" class="pprice">₹0</span>
+            <span id="pstock" class="pstock"></span>
+          </div>
+          <div id="pdesc" class="pdesc">Description</div>
+
+          <div class="qty">
+            <label for="qty">Qty</label>
+            <input id="qty" type="number" value="1" min="1" max="10" />
+          </div>
+          <div class="act">
+            <button id="addBtn" class="btn btn--primary">Add to Cart</button>
+            <button id="buyBtn" class="btn btn--success">Buy Now</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> RaviMart</p>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/policies">Policies</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+  <script src="./product.js" defer></script>
+</body>
+</html>

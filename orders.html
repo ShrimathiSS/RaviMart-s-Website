@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Orders | RaviMart</title>
+  <meta name="description" content="View your RaviMart orders and track delivery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles-unified.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="./index.html">RaviMart</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./index.html" class="nav__link">Home</a>
+        <a href="./shop.html" class="nav__link">Shop</a>
+        <a href="./cart.html" class="nav__link">Cart</a>
+        <a href="./consultation-tickets.html" class="nav__link">
+          <i class="fas fa-comments"></i> Consultation Tickets
+        </a>
+        <span class="nav__link is-active">
+          <i class="fas fa-list"></i> Orders
+        </span>
+        <a href="./profile.html" class="nav__link">Profile</a>
+        <a href="./login.html" class="nav__link">Login</a>
+      </nav>
+      <button class="nav__toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main class="dash">
+    <div class="container">
+      <div class="section__header">
+        <h1 class="section__title" id="pageTitle">My Orders</h1>
+        <div class="toolbar">
+          <button id="refreshOrders" class="btn">Refresh</button>
+        </div>
+      </div>
+
+      <section class="panel">
+        <div class="panel__body">
+          <div style="overflow-x:auto;">
+            <table class="orders" aria-label="Order history">
+              <thead>
+                <tr>
+                  <th>Order #</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Total</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ordersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> RaviMart</p>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+  <script src="./orders.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Customer Dashboard | RaviMart</title>
+  <meta name="description" content="Your RaviMart dashboard – products, orders, notifications." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles-modern.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .dash { padding: var(--spacing-2xl) 0; background: var(--gradient-soft); min-height: calc(100vh - 80px); }
+    .dash__header { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing); margin-bottom: var(--spacing-xl); padding: var(--spacing-lg); background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+    .dash__greet { font-size: 24px; font-weight: 700; color: var(--gray-800); margin: 0; }
+    .dash__subtitle { color: var(--gray-500); font-size: 14px; margin: var(--spacing-xs) 0 0; }
+    .dash__actions { display: flex; gap: var(--spacing-sm); }
+    .layout { display: grid; grid-template-columns: 2fr 1fr; gap: var(--spacing); margin-bottom: var(--spacing); }
+    .grid--products { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing); }
+    .badge { display: inline-flex; align-items: center; padding: var(--spacing-xs) var(--spacing-sm); border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--primary); color: var(--white); }
+    .badge--ok { background: var(--success); }
+    .badge--low { background: var(--warning); }
+    .badge--out { background: var(--error); }
+    .orders { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .orders th, .orders td { text-align: left; padding: var(--spacing); border-bottom: 1px solid var(--gray-200); }
+    .orders th { color: var(--gray-500); font-weight: 600; background: var(--gray-100); }
+    .orders tbody tr:hover { background: var(--gray-50); }
+    .notif { display: flex; flex-direction: column; gap: var(--spacing); max-height: 400px; overflow-y: auto; }
+    .notif__item { border: 1px solid var(--gray-200); border-radius: var(--radius); padding: var(--spacing); background: var(--white); transition: all 0.2s ease; }
+    .notif__item:hover { border-color: var(--gray-300); box-shadow: var(--shadow); }
+    .notif__title { font-weight: 600; margin: 0 0 var(--spacing-sm); font-size: 14px; color: var(--gray-800); }
+    .notif__meta { color: var(--gray-500); font-size: 12px; }
+    .toolbar { display: flex; gap: var(--spacing-sm); align-items: center; }
+    .icon-btn { width: 36px; height: 36px; border-radius: var(--radius); border: 1px solid var(--gray-200); background: var(--white); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease; }
+    .icon-btn:hover { background: var(--gray-100); border-color: var(--gray-300); }
+    .product-card { border: 1px solid var(--gray-200); border-radius: var(--radius); overflow: hidden; background: var(--white); transition: all 0.3s ease; display: flex; flex-direction: column; }
+    .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--gray-300); }
+    .product-image { height: 160px; background: var(--gray-100); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .product-image img { width: 100%; height: 100%; object-fit: cover; }
+    .product-details { padding: var(--spacing); flex: 1; display: flex; flex-direction: column; }
+    .product-name { font-weight: 600; font-size: 15px; margin: 0 0 var(--spacing-sm); color: var(--gray-800); line-height: 1.4; }
+    .product-price { font-size: 18px; font-weight: 700; color: var(--primary); margin: 0 0 var(--spacing-sm); }
+    .product-meta { margin-bottom: var(--spacing); }
+    .product-actions { display: flex; gap: var(--spacing-sm); margin-top: auto; }
+    .product-actions .btn { flex: 1; padding: var(--spacing-xs) var(--spacing); font-size: 13px; }
+    .quick-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--spacing); margin-bottom: var(--spacing); }
+    .stat-card { background: var(--gradient-soft); border: 1px solid var(--gray-200); border-radius: var(--radius); padding: var(--spacing); text-align: center; transition: all 0.3s ease; }
+    .stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .stat-value { font-size: 24px; font-weight: 700; color: var(--primary); margin: 0; }
+    .stat-label { font-size: 12px; color: var(--gray-500); margin: var(--spacing-xs) 0 0; }
+    .empty { text-align: center; padding: var(--spacing-2xl) var(--spacing); color: var(--gray-500); }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="./index.html">
+        <i class="fas fa-bolt"></i> RaviMart
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./index.html" class="nav__link">
+          <i class="fas fa-home"></i> Home
+        </a>
+        <a href="./shop.html" class="nav__link">
+          <i class="fas fa-shopping-bag"></i> Shop
+        </a>
+        <a href="./cart.html" class="nav__link">
+          <i class="fas fa-shopping-cart"></i> Cart <span id="cartCount" class="badge">0</span>
+        </a>
+        <a href="./customer.html" class="nav__link is-active">
+          <i class="fas fa-user"></i> Dashboard
+        </a>
+        <a href="./orders.html" class="nav__link">
+          <i class="fas fa-box"></i> Orders
+        </a>
+        <a href="./consultation-tickets.html" class="nav__link">
+          <i class="fas fa-comments"></i> Consultation Tickets
+        </a>
+        <a href="./profile.html" class="nav__link">
+          <i class="fas fa-user-circle"></i> Profile
+        </a>
+        <button id="logoutBtn" class="nav__link btn btn--outline">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </nav>
+      <button class="nav__toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="dash">
+    <div class="container">
+      <div class="dash__header">
+        <div>
+          <h1 id="greet" class="dash__greet">Welcome back, Customer</h1>
+          <p class="dash__subtitle">Manage your orders, profile, and explore products</p>
+        </div>
+        <div class="dash__actions">
+          <button id="refreshAll" class="btn btn--primary">
+            <i class="fas fa-sync-alt"></i> Refresh All
+          </button>
+        </div>
+      </div>
+
+      <div class="layout">
+        <div class="panel">
+          <div class="panel__header">
+            <h2 class="panel__title">
+              <i class="fas fa-shopping-bag"></i> Quick Stats
+            </h2>
+            <div class="toolbar">
+              <button id="refreshProducts" class="icon-btn" title="Refresh Products">
+                <i class="fas fa-sync"></i>
+              </button>
+            </div>
+          </div>
+          <div class="panel__body">
+            <div class="quick-stats">
+              <div class="stat-card">
+                <div class="stat-value" id="totalOrders">0</div>
+                <div class="stat-label">Total Orders</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value" id="totalSpent">₹0</div>
+                <div class="stat-label">Total Spent</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value" id="activeConsultations">0</div>
+                <div class="stat-label">Active Consultations</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value" id="cartItems">0</div>
+                <div class="stat-label">Cart Items</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Orders Panel -->
+<div class="panel">
+  <div class="panel__header">
+    <h2 class="panel__title">
+      <i class="fas fa-box"></i> Recent Orders
+    </h2>
+    <div class="toolbar">
+      <button id="refreshOrders" class="icon-btn" title="Refresh Orders">
+        <i class="fas fa-sync"></i>
+      </button>
+    </div>
+  </div>
+  <div class="panel__body">
+    <table class="orders">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Date</th>
+          <th>Total</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="recentOrdersBody">
+        <tr>
+          <td colspan="4" class="empty">No orders yet.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+        <div class="panel">
+          <div class="panel__header">
+            <h2 class="panel__title">
+              <i class="fas fa-comments"></i> Consultations
+            </h2>
+            <div class="toolbar">
+              <button id="refreshConsultations" class="icon-btn" title="Refresh Consultations">
+                <i class="fas fa-sync"></i>
+              </button>
+            </div>
+          </div>
+          <div class="panel__body">
+            <table class="orders">
+              <thead>
+                <tr>
+                  <th>Ticket ID</th>
+                  <th>Order ID</th>
+                  <th>Status</th>
+                  <th>Updated</th>
+                </tr>
+              </thead>
+              <tbody id="consultBody">
+                <tr>
+                  <td colspan="4" class="empty">No consultations yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel__header">
+            <h2 class="panel__title">
+              <i class="fas fa-bell"></i> Notifications
+            </h2>
+            <div class="toolbar">
+              <button id="clearNotifications" class="icon-btn" title="Clear Notifications">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </div>
+          <div class="panel__body">
+            <div class="notif" id="notifications">
+              <div class="notif__item">
+                <div class="notif__title">Welcome to RaviMart!</div>
+                <div class="notif__meta">Just now</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel__header">
+            <h2 class="panel__title">
+              <i class="fas fa-user-circle"></i> Profile
+            </h2>
+            <div class="toolbar">
+              <button id="saveProfile" class="icon-btn" title="Save Profile">
+                <i class="fas fa-save"></i>
+              </button>
+              <button id="refreshProfile" class="icon-btn" title="Refresh Profile">
+                <i class="fas fa-sync"></i>
+              </button>
+            </div>
+          </div>
+          <div class="panel__body">
+            <form id="profileForm">
+              <div class="field">
+                <label class="label" for="prof_name">Name</label>
+                <input id="prof_name" class="input" type="text" placeholder="Your name" />
+              </div>
+              <div class="field">
+                <label class="label" for="prof_email">Email</label>
+                <input id="prof_email" class="input" type="email" placeholder="your@email.com" disabled />
+              </div>
+              <div class="field">
+                <label class="label" for="prof_phone">Phone</label>
+                <input id="prof_phone" class="input" type="tel" placeholder="+91 98765 43210" />
+              </div>
+              <div class="field">
+                <label class="label" for="prof_address">Address</label>
+                <input id="prof_address" class="input" type="text" placeholder="123 Main St, City" />
+              </div>
+              <div class="dash__actions">
+                <button type="submit" class="btn btn--primary">
+                  <i class="fas fa-save"></i> Save Profile
+                </button>
+              </div>
+            </form>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Your Orders Section -->
+<section id="orders" class="panel" style="margin-top:24px;">
+  <div class="panel__head">
+    <h2 class="panel__title">📦 Your Orders</h2>
+    <div class="toolbar">
+      <button class="icon-btn" id="refreshAllOrders" title="Refresh orders">🔄</button>
+      <a href="./orders.html" class="btn btn--outline">View All</a>
+    </div>
+  </div>
+  <div class="panel__body">
+    <div style="overflow-x:auto;">
+      <table class="orders" aria-label="Order history">
+        <thead>
+          <tr>
+            <th>Order #</th>
+            <th>Date</th>
+            <th>Total</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="allOrdersBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> RaviMart</p>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/policies">Policies</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="./customer.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RaviMart | Electricals & Hardware</title>
+  <meta name="description" content="RaviMart - Electricals & Hardware store. Shop electricals, hardware, tools, and accessories." />
+  <meta property="og:title" content="RaviMart" />
+  <meta property="og:description" content="Electricals & Hardware, delivered fast." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles-unified.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="./index.html">
+        <i class="fas fa-bolt"></i> RaviMart
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./index.html" class="nav__link is-active">
+          <i class="fas fa-home"></i> Home
+        </a>
+        <a href="./shop.html" class="nav__link">
+          <i class="fas fa-shopping-bag"></i> Shop
+        </a>
+        <a href="./cart.html" class="nav__link">
+          <i class="fas fa-shopping-cart"></i> Cart <span id="cartCount" class="badge">0</span>
+        </a>
+        <a href="./consultation-tickets.html" class="nav__link">
+          <i class="fas fa-comments"></i> Consultation Tickets
+        </a>
+        <a href="./login.html" class="nav__link">
+          <i class="fas fa-sign-in-alt"></i> Login
+        </a>
+        <a href="./admin-access.html" class="nav__link admin-login-only">
+          <i class="fas fa-shield-alt"></i> Admin Login
+        </a>
+        <button id="logoutBtn" class="nav__link btn btn--outline" style="border:none; display:none;">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </nav>
+      <button class="nav__toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <h1 class="hero__title">Electricals & Hardware, delivered fast.</h1>
+          <p class="hero__subtitle">Shop reliable electricals, sturdy hardware, essential tools, and accessories at great prices.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="./shop.html">
+              <i class="fas fa-shopping-bag"></i> Shop Now
+            </a>
+          </div>
+          <form id="searchForm" class="search" role="search" aria-label="Search products">
+            <input 
+              id="searchInput" 
+              class="search__input" 
+              type="search" 
+              placeholder="🔍 Search for products..." 
+              aria-label="Search for products" 
+            />
+            <button class="search__btn" type="submit">
+              <i class="fas fa-search"></i>
+            </button>
+          </form>
+        </div>
+        <div class="hero__art" aria-hidden="true">
+          <i class="fas fa-bolt" style="font-size: 120px; color: rgba(255,255,255,0.1);"></i>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section__title">Shop by Category</h2>
+        <div class="grid grid--4" id="categories"></div>
+      </div>
+    </section>
+
+    <section class="section section--muted">
+      <div class="container">
+        <h2 class="section__title">Featured Products</h2>
+        <div class="grid grid--4" id="featured"></div>
+        <div id="featuredEmpty" class="empty hidden">No featured products yet. <a class="link" href="./shop.html">Browse catalog</a>.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>  RaviMart</p>
+      <p>© <span id="year"></span> RaviMart</p>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/policies">Policies</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

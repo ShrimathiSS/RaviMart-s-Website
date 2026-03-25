@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Payment | RaviMart</title>
+  <meta name="description" content="Complete your purchase securely." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles-unified.css" />
+  <style>
+    .payment { padding: 32px 0; background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%); min-height: calc(100vh - 140px); }
+    .card--payment { width: 100%; max-width: 600px; padding: 32px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    .payment__header { text-align: center; margin-bottom: 24px; }
+    .payment__title { font-size: 24px; font-weight: 700; color: var(--text); margin: 0 0 8px; }
+    .payment__subtitle { color: var(--subtext); font-size: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .label { font-weight: 600; font-size: 14px; color: var(--text); }
+    .input, .select { padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+    .input:focus, .select:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.2); outline: none; }
+    .order-summary { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 24px; }
+    .order-summary__title { font-weight: 600; margin: 0 0 12px; color: var(--text); }
+    .order-summary__row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .order-summary__row:last-child { border-bottom: none; }
+    .order-summary__label { color: var(--subtext); font-size: 14px; }
+    .order-summary__value { font-weight: 600; color: var(--text); }
+    .payment-methods { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 24px; }
+    .payment-method { border: 1px solid var(--border); border-radius: 12px; padding: 20px; background: var(--surface); cursor: pointer; transition: all 200ms ease; }
+    .payment-method:hover { border-color: var(--brand); transform: translateY(-2px); box-shadow: 0 8px 16px rgba(0,0,0,0.1); }
+    .payment-method.selected { border-color: var(--brand); background: rgba(20, 184, 166, 0.1); }
+    .payment-method__icon { font-size: 24px; margin-bottom: 8px; }
+    .payment-method__name { font-weight: 600; margin-bottom: 4px; }
+    .payment-method__desc { color: var(--subtext); font-size: 14px; }
+    .actions { display: flex; gap: 12px; margin-top: 32px; }
+    @media (max-width: 640px) { .payment-methods { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="./index.html">RaviMart</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./index.html" class="nav__link">Home</a>
+        <a href="./shop.html" class="nav__link">Shop</a>
+        <a href="./cart.html" class="nav__link">Cart <span id="cartCount" class="badge" style="margin-left:4px;">0</span></a>
+        <a href="./customer.html" class="nav__link is-active">Dashboard</a>
+        <a href="./orders.html" class="nav__link">Orders</a>
+        <a href="./profile.html" class="nav__link">Profile</a>
+        <button id="logoutBtn" class="nav__link btn btn--outline" style="border:none; margin-left: auto;">Logout</button>
+      </nav>
+      <button class="nav__toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main class="payment">
+    <div class="container">
+      <div class="card card--payment">
+        <div class="payment__header">
+          <h1 class="payment__title">Complete Your Purchase</h1>
+          <p class="payment__subtitle">Choose your payment method to complete the order</p>
+        </div>
+
+        <div class="order-summary">
+          <h2 class="order-summary__title">Order Summary</h2>
+          
+          <div class="order-summary__row">
+            <span class="order-summary__label">Subtotal</span>
+            <span class="order-summary__value" id="subtotal">₹0</span>
+          </div>
+          
+          <div class="order-summary__row">
+            <span class="order-summary__label">Tax (18%)</span>
+            <span class="order-summary__value" id="tax">₹0</span>
+          </div>
+          
+          <div class="order-summary__row">
+            <span class="order-summary__label">Shipping</span>
+            <span class="order-summary__value" id="shipping">₹0</span>
+          </div>
+          
+          <div class="order-summary__row">
+            <span class="order-summary__label" style="font-size: 18px; font-weight: 700;">Total</span>
+            <span class="order-summary__value" id="total" style="font-size: 20px; font-weight: 700;">₹0</span>
+          </div>
+        </div>
+
+        <form id="paymentForm">
+          <div class="form-row">
+            <div class="field">
+              <label class="label" for="cardName">Cardholder Name</label>
+              <input id="cardName" class="input" type="text" placeholder="John Doe" required />
+            </div>
+            <div class="field">
+              <label class="label" for="cardNumber">Card Number</label>
+              <input id="cardNumber" class="input" type="text" placeholder="1234 5678 9012 3456" maxlength="19" required />
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="field">
+              <label class="label" for="expiry">Expiry Date</label>
+              <input id="expiry" class="input" type="text" placeholder="MM/YY" maxlength="5" required />
+            </div>
+            <div class="field">
+              <label class="label" for="cvv">CVV</label>
+              <input id="cvv" class="input" type="text" placeholder="123" maxlength="4" required />
+            </div>
+          </div>
+
+          <div class="payment-methods">
+            <div class="payment-method" data-method="card">
+              <div class="payment-method__icon">💳</div>
+              <div class="payment-method__name">Credit/Debit Card</div>
+              <div class="payment-method__desc">Visa, Mastercard, RuPay, etc.</div>
+            </div>
+            
+            <div class="payment-method" data-method="upi">
+              <div class="payment-method__icon">📱</div>
+              <div class="payment-method__name">UPI</div>
+              <div class="payment-method__desc">PhonePay, Google Pay, etc.</div>
+            </div>
+            
+            <div class="payment-method" data-method="qr">
+              <div class="payment-method__icon">�</div>
+              <div class="payment-method__name">QR Code</div>
+              <div class="payment-method__desc">Scan to pay (Placeholder)</div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn--outline" onclick="skipPayment()">Skip Payment</button>
+            <button type="button" class="btn btn--outline" onclick="simulatePayment('failure')">Simulate Failure</button>
+            <button type="submit" class="btn btn--primary" onclick="processPayment(event)">Complete Payment</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> RaviMart</p>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/policies">Policies</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+  <script>
+    function formatPrice(num) {
+      try { return new Intl.NumberFormat(undefined, { style: 'currency', currency: 'INR' }).format(num); }
+      catch { return `₹${num}`; }
+    }
+
+    // Simulate cart data from localStorage
+    function getCartData() {
+      try {
+        const cart = JSON.parse(localStorage.getItem('ravimart_cart') || '{}');
+        const items = Object.values(cart);
+        const subtotal = items.reduce((sum, item) => sum + ((item.unitPrice || item.price || 0) * (item.qty || 1)), 0);
+        const tax = Math.round(subtotal * 0.18);
+        const shipping = subtotal >= 500 ? 0 : 50;
+        const total = subtotal + tax + shipping;
+        
+        return { items, subtotal, tax, shipping, total };
+      } catch {
+        return { items: [], subtotal: 0, tax: 0, shipping: 0, total: 0 };
+      }
+    }
+
+    function updateOrderSummary() {
+      const cart = getCartData();
+      document.getElementById('subtotal').textContent = formatPrice(cart.subtotal);
+      document.getElementById('tax').textContent = formatPrice(cart.tax);
+      document.getElementById('shipping').textContent = cart.shipping === 0 ? 'FREE' : formatPrice(cart.shipping);
+      document.getElementById('total').textContent = formatPrice(cart.total);
+    }
+
+    function selectPaymentMethod(method) {
+      document.querySelectorAll('.payment-method').forEach(el => el.classList.remove('selected'));
+      document.querySelector(`[data-method="${method}"]`).classList.add('selected');
+    }
+
+    async function processPayment(event) {
+      event.preventDefault();
+      
+      // Show loading state
+      const submitBtn = event.target.querySelector('.btn--primary');
+      const originalText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Processing...';
+      
+      try {
+        const selectedMethod = document.querySelector('.payment-method.selected');
+        const methodName = selectedMethod ? selectedMethod.dataset.method : 'card';
+        const cart = getCartData();
+        
+        // Create order data
+        const orderData = {
+          items: cart.items.map(item => ({
+            productId: item._id || item.productId,
+            name: item.name,
+            price: item.unitPrice || item.price,
+            quantity: item.qty || 1,
+            category: item.category
+          })),
+          totals: {
+            subtotal: cart.subtotal,
+            tax: cart.tax,
+            shipping: cart.shipping,
+            total: cart.total
+          },
+          shippingAddress: {
+            name: 'Customer Name', // Would come from profile
+            phone: '0000000000',
+            addr1: '123 Main Street',
+            city: 'Mumbai',
+            state: 'Maharashtra',
+            pincode: '400001'
+          },
+          paymentMethod: methodName === 'qr' ? 'qr' : methodName,
+          status: 'pending'
+        };
+
+        // Place order via API
+        const response = await fetch('/api/orders', {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json',
+            'accept': 'application/json'
+          },
+          credentials: 'include',
+          body: JSON.stringify(orderData)
+        });
+
+        if (response.ok) {
+          const order = await response.json();
+          
+          // Clear cart on successful order
+          localStorage.removeItem('ravimart_cart');
+          
+          if (window.showToast) {
+            window.showToast('success', `Order placed successfully! Order ID: ${order._id}`);
+          }
+          
+          // Redirect to orders page
+          setTimeout(() => {
+            window.location.href = './orders.html';
+          }, 2000);
+        } else {
+          const errorData = await response.json();
+          if (window.showToast) {
+            window.showToast('error', errorData.message || 'Failed to place order. Please try again.');
+          }
+        }
+      } catch (error) {
+        console.error('Payment processing error:', error);
+        if (window.showToast) {
+          window.showToast('error', 'Error processing payment. Please try again.');
+        }
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      }
+    }
+
+    async function skipPayment() {
+      try {
+        const cart = getCartData();
+        
+        // Create order data with payment method as 'skipped'
+        const orderData = {
+          items: cart.items.map(item => ({
+            productId: item._id || item.productId,
+            name: item.name,
+            price: item.unitPrice || item.price,
+            quantity: item.qty || 1,
+            category: item.category
+          })),
+          totals: {
+            subtotal: cart.subtotal,
+            tax: cart.tax,
+            shipping: cart.shipping,
+            total: cart.total
+          },
+          shippingAddress: {
+            name: 'Customer Name', // Would come from profile
+            phone: '0000000000',
+            addr1: '123 Main Street',
+            city: 'Mumbai',
+            state: 'Maharashtra',
+            pincode: '400001'
+          },
+          paymentMethod: 'skipped',
+          status: 'pending'
+        };
+
+        // Place order via API
+        const response = await fetch('/api/orders', {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json',
+            'accept': 'application/json'
+          },
+          credentials: 'include',
+          body: JSON.stringify(orderData)
+        });
+
+        if (response.ok) {
+          const order = await response.json();
+          
+          // Clear cart on successful order
+          localStorage.removeItem('ravimart_cart');
+          
+          if (window.showToast) {
+            window.showToast('success', `Order placed successfully! Order ID: ${order._id}`);
+          }
+          
+          // Redirect to orders page
+          setTimeout(() => {
+            window.location.href = './orders.html';
+          }, 2000);
+        } else {
+          const errorData = await response.json();
+          if (window.showToast) {
+            window.showToast('error', errorData.message || 'Failed to place order. Please try again.');
+          }
+        }
+      } catch (error) {
+        console.error('Skip payment error:', error);
+        if (window.showToast) {
+          window.showToast('error', 'Error placing order. Please try again.');
+        }
+      }
+    }
+
+    function simulatePayment(result) {
+      const submitBtn = document.querySelector('.btn--primary');
+      const originalText = submitBtn.textContent;
+      
+      if (result === 'success') {
+        if (window.showToast) {
+          window.showToast('success', 'Payment successful! Order confirmed.');
+        }
+        setTimeout(() => {
+          window.location.href = './orders.html';
+        }, 1500);
+      } else {
+        if (window.showToast) {
+          window.showToast('error', 'Payment failed. Please try again.');
+        }
+      }
+      
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    }
+
+    // Initialize payment page
+    document.addEventListener('DOMContentLoaded', () => {
+      updateOrderSummary();
+      
+      // Add click handlers for payment methods
+      document.querySelectorAll('.payment-method').forEach(method => {
+        method.addEventListener('click', () => {
+          selectPaymentMethod(method.dataset.method);
+        });
+      });
+      
+      // Set default payment method
+      selectPaymentMethod('card');
+    });
+  </script>
+</body>
+</html>

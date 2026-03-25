@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Dashboard | RaviMart</title>
+  <meta name="description" content="Admin dashboard for RaviMart - manage products, orders, and analytics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles-admin.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-dashboard">
+  <!-- Admin Sidebar -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="admin-sidebar-header">
+      <a href="#" class="admin-brand">
+        <i class="fas fa-bolt"></i>
+        <span>RaviMart Admin</span>
+      </a>
+    </div>
+    
+    <nav class="admin-nav">
+      <a href="#" class="admin-nav-item active" data-page="dashboard">
+        <i class="fas fa-tachometer-alt"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="#" class="admin-nav-item" data-page="products">
+        <i class="fas fa-box"></i>
+        <span>Products</span>
+      </a>
+      <a href="#" class="admin-nav-item" data-page="orders">
+        <i class="fas fa-shopping-cart"></i>
+        <span>Orders</span>
+      </a>
+      <a href="#" class="admin-nav-item" data-page="consultations">
+        <i class="fas fa-comments"></i>
+        <span>Consultations</span>
+      </a>
+      <a href="#" class="admin-nav-item" data-page="reports">
+        <i class="fas fa-chart-bar"></i>
+        <span>Reports</span>
+      </a>
+      
+      <a href="#" class="admin-nav-item admin-nav-logout" onclick="logout(event)">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Admin Main Content -->
+  <main class="admin-main">
+    <header class="admin-header">
+      <h1 class="admin-title">Dashboard</h1>
+      <div class="admin-actions">
+        <button class="admin-btn" id="notificationBtn" onclick="window.location.href='./admin-consultations.html'">
+          <i class="fas fa-bell"></i>
+          <span>Notifications</span>
+          <span id="notificationBadge" class="notification-badge">0</span>
+        </button>
+        <button class="admin-btn admin-btn--primary">
+          <i class="fas fa-user"></i>
+          <span id="adminName">Admin</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <!-- Dashboard Content -->
+      <div id="dashboard-content" class="admin-page-content">
+        <!-- Stats Grid -->
+        <div class="admin-stats-grid">
+          <div class="admin-stat-card">
+            <div class="admin-stat-value" id="totalProducts">0</div>
+            <div class="admin-stat-label">Total Products</div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-value" id="totalOrders">0</div>
+            <div class="admin-stat-label">Total Orders</div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-value" id="consultations">0</div>
+            <div class="admin-stat-label">Consultations</div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-value" id="totalRevenue">₹0</div>
+            <div class="admin-stat-label">Revenue</div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="admin-stat-value" id="growthRate">0%</div>
+            <div class="admin-stat-label">Growth Rate</div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3 class="admin-card-title">
+              <i class="fas fa-chart-line"></i>
+              Recent Activity
+            </h3>
+          </div>
+          <div class="admin-card-body">
+            <div style="text-align: center; padding: var(--admin-spacing-2xl); color: var(--admin-text-muted);">
+              <i class="fas fa-info-circle" style="font-size: 48px; margin-bottom: var(--admin-spacing); color: var(--admin-primary);"></i>
+              <h4 style="color: var(--admin-text-primary); margin-bottom: var(--admin-spacing-sm);">No Activity Yet</h4>
+              <p style="color: var(--admin-text-secondary);">Activity will appear here once orders and consultations begin.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Products Content -->
+      <div id="products-content" class="admin-page-content" style="display: none;">
+        <div class="admin-toolbar">
+          <div class="admin-toolbar-left">
+            <input type="text" class="admin-input" placeholder="Search products..." style="width: 250px;">
+            <select class="admin-select">
+              <option>All Categories</option>
+              <option>Electronics</option>
+              <option>Clothing</option>
+              <option>Books</option>
+            </select>
+          </div>
+          <div class="admin-actions">
+            <button class="admin-btn" onclick="showNotifications()">
+              <i class="fas fa-bell"></i>
+              <span>Notifications</span>
+            </button>
+            <button class="admin-btn admin-btn--outline" onclick="exportProducts()">
+              <i class="fas fa-download"></i>
+              Export
+            </button>
+            <button class="admin-btn admin-btn--outline" onclick="refreshProducts()">
+              <i class="fas fa-sync"></i>
+              Refresh
+            </button>
+            <button class="admin-btn admin-btn--primary" onclick="showAddProductModal()">
+              <i class="fas fa-plus"></i>
+              Add Product
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3 class="admin-card-title">
+              <i class="fas fa-box"></i>
+              Products Management
+            </h3>
+          </div>
+          <div class="admin-card-body">
+            <div style="text-align: center; padding: var(--admin-spacing-2xl); color: var(--admin-text-muted);">
+              <i class="fas fa-box-open" style="font-size: 48px; margin-bottom: var(--admin-spacing); color: var(--admin-primary);"></i>
+              <h4 style="color: var(--admin-text-primary); margin-bottom: var(--admin-spacing-sm);">No Products Yet</h4>
+              <p style="color: var(--admin-text-secondary);">Products will appear here once you start adding inventory.</p>
+              <button class="admin-btn admin-btn--primary" style="margin-top: var(--admin-spacing);">
+                <i class="fas fa-plus"></i>
+                Add Your First Product
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Orders Content -->
+      <div id="orders-content" class="admin-page-content" style="display: none;">
+        <div class="admin-toolbar">
+          <div class="admin-toolbar-left">
+            <input id="orderSearch" type="text" class="admin-input" placeholder="Search orders..." style="width: 250px;">
+            <select id="orderStatusFilter" class="admin-select">
+              <option value="">All Status</option>
+              <option value="Pending">Pending</option>
+              <option value="Processing">Processing</option>
+              <option value="Shipped">Shipped</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="admin-toolbar-right">
+            <button id="exportOrdersBtn" class="admin-btn admin-btn--primary">
+              <i class="fas fa-download"></i>
+              Export Orders
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3 class="admin-card-title">
+              <i class="fas fa-shopping-cart"></i>
+              Orders Management
+            </h3>
+          </div>
+          <div class="admin-card-body">
+            <div style="text-align: center; padding: var(--admin-spacing-2xl); color: var(--admin-text-muted);">
+              <i class="fas fa-shopping-basket" style="font-size: 48px; margin-bottom: var(--admin-spacing); color: var(--admin-primary);"></i>
+              <h4 style="color: var(--admin-text-primary); margin-bottom: var(--admin-spacing-sm);">No Orders Yet</h4>
+              <p style="color: var(--admin-text-secondary);">Orders will appear here once customers start placing them.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Consultations Content -->
+      <div id="consultations-content" class="admin-page-content" style="display: none;">
+        <div class="admin-toolbar">
+          <div class="admin-toolbar-left">
+            <input type="text" class="admin-input" placeholder="Search consultations..." style="width: 250px;">
+            <select class="admin-select">
+              <option>All Status</option>
+              <option>Pending</option>
+              <option>In Progress</option>
+              <option>Completed</option>
+            </select>
+          </div>
+          <div class="admin-toolbar-right">
+            <button class="admin-btn admin-btn--primary">
+              <i class="fas fa-plus"></i>
+              New Consultation
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-stats-grid">
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h4 class="admin-card-title">
+                <i class="fas fa-clock"></i>
+                Pending
+              </h4>
+            </div>
+            <div class="admin-card-body">
+              <div class="admin-stat-value">0</div>
+              <div class="admin-stat-label">Awaiting Response</div>
+            </div>
+          </div>
+                  </div>
+
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3 class="admin-card-title">
+              <i class="fas fa-comments"></i>
+              Recent Consultations
+            </h3>
+          </div>
+          <div class="admin-card-body">
+            <div style="text-align: center; padding: var(--admin-spacing-2xl); color: var(--admin-text-muted);">
+              <i class="fas fa-comments" style="font-size: 48px; margin-bottom: var(--admin-spacing); color: var(--admin-primary);"></i>
+              <h4 style="color: var(--admin-text-primary); margin-bottom: var(--admin-spacing-sm);">No Consultations Yet</h4>
+              <p style="color: var(--admin-text-secondary);">Consultations will appear here once customers start requesting them.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reports Content -->
+      <div id="reports-content" class="admin-page-content" style="display: none;">
+        <div class="admin-toolbar">
+          <div class="admin-toolbar-left">
+            <select class="admin-select">
+              <option>Last 30 Days</option>
+              <option>Last 7 Days</option>
+              <option>Last 3 Months</option>
+              <option>Last Year</option>
+            </select>
+          </div>
+          <div class="admin-toolbar-right">
+            <button class="admin-btn admin-btn--primary">
+              <i class="fas fa-download"></i>
+              Export Report
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-stats-grid">
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <h4 class="admin-card-title">
+                <i class="fas fa-dollar-sign"></i>
+                Total Revenue
+              </h4>
+            </div>
+            <div class="admin-card-body">
+              <div class="admin-stat-value">₹0</div>
+              <div class="admin-stat-label">Sales not started</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3 class="admin-card-title">
+              <i class="fas fa-chart-bar"></i>
+              Sales Analytics
+            </h3>
+          </div>
+          <div class="admin-card-body">
+            <div style="height: 300px; background: var(--admin-bg-tertiary); border-radius: var(--admin-radius); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--admin-text-muted);">
+              <i class="fas fa-chart-line" style="font-size: 48px; margin-bottom: 16px; color: var(--admin-primary);"></i>
+              <h4 style="color: var(--admin-text-primary); margin-bottom: 8px;">No Sales Data Available</h4>
+              <p style="color: var(--admin-text-secondary); text-align: center; max-width: 300px;">Reports and analytics will appear here once your first order is placed.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Order Status Modal -->
+  <div id="orderStatusModal" class="admin-modal" style="display: none; align-items: center; justify-content: center;">
+    <div class="admin-modal-content" style="max-width: 380px;">
+      <div class="admin-modal-header">
+        <h3>Update Order Status</h3>
+        <button class="admin-modal-close" onclick="closeOrderStatusModal()">&times;</button>
+      </div>
+      <div class="admin-modal-body">
+        <label style="display:block; margin-bottom:8px; font-weight:600;">Select Status</label>
+        <select id="orderStatusSelect" style="width:100%; padding:10px; border:1px solid var(--admin-border); border-radius:8px;" aria-label="Order status">
+          <option>Pending</option>
+          <option>Processing</option>
+          <option>Shipped</option>
+          <option>Delivered</option>
+          <option>Cancelled</option>
+        </select>
+      </div>
+      <div class="admin-modal-footer" style="display:flex; justify-content:flex-end; gap:10px;">
+        <button class="admin-btn admin-btn--outline" onclick="closeOrderStatusModal()">Cancel</button>
+        <button class="admin-btn admin-btn--primary" onclick="saveOrderStatusUpdate()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Details Modal -->
+  <div id="orderDetailsModal" class="admin-modal" style="display: none; align-items: center; justify-content: center;">
+    <div class="admin-modal-content" style="max-width: 520px;">
+      <div class="admin-modal-header">
+        <h3>Order Details</h3>
+        <button class="admin-modal-close" onclick="closeOrderDetailsModal()">&times;</button>
+      </div>
+      <div class="admin-modal-body" style="padding: 16px;">
+        <div style="margin-bottom: 16px;">
+          <div><strong>Order ID:</strong> <span id="orderDetailsId"></span></div>
+          <div><strong>Date:</strong> <span id="orderDetailsDate"></span></div>
+          <div><strong>Status:</strong> <span id="orderDetailsStatus"></span></div>
+          <div><strong>Total:</strong> <span id="orderDetailsTotal"></span></div>
+          <div><strong>Customer:</strong> <span id="orderDetailsCustomer"></span></div>
+          <div><strong>Shipping Address:</strong> <span id="orderDetailsAddress"></span></div>
+        </div>
+        <div>
+          <div style="font-weight: 600; margin-bottom: 8px;">Items</div>
+          <ul id="orderDetailsItems" style="padding-left: 18px; margin: 0;"></ul>
+        </div>
+      </div>
+      <div class="admin-modal-footer" style="display:flex; justify-content:flex-end; gap:10px;">
+        <button class="admin-btn admin-btn--outline" onclick="closeOrderDetailsModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Modal -->
+  <div id="productModal" class="admin-modal" style="display: none;">
+    <div class="admin-modal-content">
+      <div class="admin-modal-header">
+        <h3 id="modalTitle">Add Product</h3>
+        <button class="admin-modal-close" onclick="closeProductModal()">&times;</button>
+      </div>
+      <div class="admin-modal-body">
+        <form id="productForm">
+          <div class="admin-form-group">
+            <label for="productName">Product Name *</label>
+            <input type="text" id="productName" class="admin-input" required>
+          </div>
+          <div class="admin-form-group">
+            <label for="productCategory">Category *</label>
+            <select id="productCategory" class="admin-select" required>
+              <option value="">Select Category</option>
+              <option value="electronics">Electronics</option>
+              <option value="hardware">Hardware</option>
+              <option value="tools">Tools</option>
+              <option value="electricals">Electricals</option>
+              <option value="plumbing">Plumbing</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="admin-form-group">
+            <label for="productPrice">Price (₹) *</label>
+            <input type="number" id="productPrice" class="admin-input" min="0" step="0.01" required>
+          </div>
+          <div class="admin-form-group">
+            <label for="productStock">Stock Quantity *</label>
+            <input type="number" id="productStock" class="admin-input" min="0" required>
+          </div>
+          <div class="admin-form-group">
+            <label for="productDescription">Description</label>
+            <textarea id="productDescription" class="admin-input" rows="3"></textarea>
+          </div>
+          <div class="admin-form-group">
+            <label for="productImage">Image URL</label>
+            <input type="url" id="productImage" class="admin-input" placeholder="https://example.com/image.jpg">
+          </div>
+          <div class="admin-form-group">
+            <label>
+              <input type="checkbox" id="productActive" checked>
+              Active
+            </label>
+          </div>
+        </form>
+      </div>
+      <div class="admin-modal-footer">
+        <button type="button" class="admin-btn admin-btn--outline" onclick="closeProductModal()">Cancel</button>
+        <button type="button" class="admin-btn admin-btn--primary" onclick="saveProduct()">Save Product</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Consultation Response Modal -->
+  <div id="consultationResponseModal" class="admin-modal" style="display: none; align-items: center; justify-content: center;">
+    <div class="admin-modal-content" style="max-width: 600px;">
+      <div class="admin-modal-header">
+        <h3>Respond to Consultation</h3>
+        <button class="admin-modal-close" onclick="closeConsultationResponseModal()">&times;</button>
+      </div>
+      <div class="admin-modal-body" style="padding: 16px;">
+        <div style="margin-bottom: 16px;">
+          <div><strong>Consultation ID:</strong> <span id="consultResponseId"></span></div>
+          <div><strong>Customer:</strong> <span id="consultResponseCustomer"></span></div>
+          <div><strong>Product:</strong> <span id="consultResponseProduct"></span></div>
+          <div><strong>Subject:</strong> <span id="consultResponseSubject"></span></div>
+          <div><strong>Message:</strong> <span id="consultResponseMessage"></span></div>
+        </div>
+        <div>
+          <label style="display:block; margin-bottom:8px; font-weight:600;">Your Response</label>
+          <textarea id="consultResponseText" style="width:100%; min-height:120px; padding:10px; border:1px solid var(--admin-border); border-radius:8px; resize:vertical;" placeholder="Type your response here..."></textarea>
+        </div>
+      </div>
+      <div class="admin-modal-footer" style="display:flex; justify-content:flex-end; gap:10px;">
+        <button class="admin-btn admin-btn--outline" onclick="closeConsultationResponseModal()">Cancel</button>
+        <button class="admin-btn admin-btn--primary" onclick="sendConsultationResponse()">Send Response</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./admin-auth.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="./admin-dashboard.js"></script>
+  <script>
+    // Admin Dashboard Data Management
+    const adminInfo = AdminAuth.getAdminInfo();
+    
+    // Set admin name
+    document.getElementById('adminName').textContent = adminInfo.name || 'Admin';
+    
+    let adminData = {
+      products: [],
+      orders: [],
+      consultations: [],
+      reports: {
+        totalRevenue: 0,
+        totalOrders: 0,
+        newCustomers: 0,
+        growthRate: 0
+      }
+    };
+
+    // Load data from API or localStorage
+    async function loadData() {
+      try {
+        console.log('🔄 Loading admin data...');
+        
+        // Try to fetch from backend API first
+        console.log('📡 Making API calls...');
+        const [productsRes, ordersRes, consultsRes] = await Promise.all([
+          fetch('/api/admin/products', { headers: { 'accept': 'application/json' }, credentials: 'include' }),
+          fetch('/api/admin/orders', { headers: { 'accept': 'application/json' }, credentials: 'include' }),
+          fetch('/api/admin/consultations-public', { headers: { 'accept': 'application/json' } })
+        ]);
+
+        console.log('📊 API responses:', {
+          products: productsRes.status,
+          orders: ordersRes.status,
+          consultations: consultsRes.status
+        });
+
+        if (productsRes.ok) {
+          const products = await productsRes.json();
+          adminData.products = products.data || [];
+        }
+
+        if (ordersRes.ok) {
+          const orders = await ordersRes.json();
+          adminData.orders = orders.data || [];
+        }
+
+        if (consultsRes.ok) {
+          console.log('✅ Consultations API OK, parsing response...');
+          const consults = await consultsRes.json();
+          console.log('📋 Raw consultation data:', consults);
+          adminData.consultations = consults.data || [];
+          console.log('🎯 Loaded consultations:', adminData.consultations.length, adminData.consultations);
+        } else {
+          console.error('❌ Failed to load consultations:', consultsRes.status);
+          const errorText = await consultsRes.text();
+          console.error('🔥 Error details:', errorText);
+          adminData.consultations = [];
+        }
+
+        // Don't use fallback data - force real data loading
+
+        if (!adminData.orders || adminData.orders.length === 0) {
+          adminData.orders = [
+            { _id: 'SIM-1001', user: { name: 'Ravi Kumar' }, createdAt: new Date(Date.now() - 86400000).toISOString(), totals: { total: 1299 }, orderStatus: 'Pending' },
+            { _id: 'SIM-1002', user: { name: 'Sita Devi' }, createdAt: new Date(Date.now() - 5400000).toISOString(), totals: { total: 2599 }, orderStatus: 'Packed' }
+          ];
+        }
+      } catch (error) {
+        console.log('Using localStorage fallback');
+        const savedData = localStorage.getItem('adminData');
+        if (savedData) {
+          adminData = JSON.parse(savedData);
+        }
+      }
+
+      updateDashboard();
+    }
+
+    // Update dashboard displays
+    async function updateDashboard() {
+      // Load fresh data from API
+      try {
+        const productsRes = await fetch('/api/admin/products', {
+          headers: { 'accept': 'application/json' },
+          credentials: 'include'
+        });
+        
+        if (productsRes.ok) {
+          const productsData = await productsRes.json();
+          adminData.products = productsData.data || [];
+        } else {
+          adminData.products = [];
+        }
+      } catch (error) {
+        console.error('Error loading products for dashboard:', error);
+        adminData.products = [];
+      }
+
+      // Load orders
+      try {
+        const ordersRes = await fetch('/api/admin/orders', {
+          headers: { 'accept': 'application/json' },
+          credentials: 'include'
+        });
+        if (ordersRes.ok) {
+          const ordersData = await ordersRes.json();
+          adminData.orders = ordersData.data || [];
+        } else {
+          adminData.orders = [];
+        }
+      } catch (error) {
+        console.error('Error loading orders for dashboard:', error);
+        adminData.orders = [];
+      }
+      
+      // Update stats
+      updateStats();
+      
+      // Update sections based on data
+      updateProductsSection();
+      updateOrdersSection();
+      updateConsultationsSection();
+      updateReportsSection();
+    }
+
+    // Update dashboard stats
+    function updateStats() {
+      const statsElements = document.querySelectorAll('.admin-stat-value');
+      if (statsElements.length >= 4) {
+        statsElements[0].textContent = adminData.products.length;
+        statsElements[1].textContent = adminData.orders.length;
+        statsElements[2].textContent = adminData.consultations.length;
+        statsElements[3].textContent = `₹${adminData.reports.totalRevenue}`;
+      }
+    }
+
+    // Update products section
+    function updateProductsSection() {
+      const productsContent = document.querySelector('#products-content .admin-card-body');
+      if (adminData.products.length === 0) {
+        productsContent.innerHTML = `
+          <div style="text-align: center; padding: var(--admin-spacing-2xl); color: var(--admin-text-muted);">
+            <i class="fas fa-box-open" style="font-size: 48px; margin-bottom: var(--admin-spacing); color: var(--admin-primary);"></i>
+            <h4 style="color: var(--admin-text-primary); margin-bottom: var(--admin-spacing-sm);">No Products Yet</h4>
+            <p style="color: var(--admin-text-secondary);">Products will appear here once you start adding inventory.</p>
+            <button class="admin-btn admin-btn--primary" style="margin-top: var(--admin-spacing);" onclick="showAddProductModal()">
+              <i class="fas fa-plus"></i>
+              Add Your First Product
+            </button>
+          </div>
+        `;
+      } else {
+        // Render products table when data exists
+        let tableHTML = `
+          <div class="admin-toolbar">
+            <div class="admin-toolbar-left">
+              <input type="text" class="admin-input" placeholder="Search products..." style="width: 250px;" id="productSearch" onkeyup="searchProducts()">
+              <select class="admin-select" id="categoryFilter" onchange="filterProducts()">
+                <option value="">All Categories</option>
+                <option value="electronics">Electronics</option>
+                <option value="hardware">Hardware</option>
+                <option value="tools">Tools</option>
+              </select>
+            </div>
+            <div class="admin-toolbar-right">
+              <button class="admin-btn admin-btn--primary" onclick="showAddProductModal()">
+                <i class="fas fa-plus"></i>
+                Add Product
+              </button>
+            </div>
+          </div>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Product ID</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+        `;
+        
+        adminData.products.forEach(product => {
+          tableHTML += `
+            <tr>
+              <td>${product._id || product.id}</td>
+              <td>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <img src="${product.images && product.images[0] ? product.images[0] : 'https://picsum.photos/seed/' + product.name + '/100/100.jpg'}" alt="${product.name}" style="width: 40px; height: 40px; object-fit: cover; border-radius: 6px;">
+                  <div>
+                    <div style="font-weight: 600;">${product.name}</div>
+                    <div class="admin-badge admin-badge-info" style="font-size: 11px; margin-top: 4px;">${product.category}</div>
+                  </div>
+                </div>
+              </td>
+              <td>${product.category}</td>
+              <td>₹${product.price}</td>
+              <td>${product.stock}</td>
+              <td><span class="admin-badge admin-badge-${product.isActive ? 'success' : 'error'}">${product.isActive ? 'Active' : 'Inactive'}</span></td>
+              <td>
+                <button class="admin-btn admin-btn--primary" onclick="editProduct('${product._id || product.id}')">Edit</button>
+                <button class="admin-btn admin-btn--danger" onclick="deleteProduct('${product._id || product.id}')">Delete</button>
+              </td>
+            </tr>
+          `;
+        });
+        
+        tableHTML += `
+            </tbody>
+          </table>
+        `;
+        
+        productsContent.innerHTML = tableHTML;
+      }
+    }
+
+    // Format price function
+    function formatPrice(num) {
+      try { 
+        return new Intl.NumberFormat('en-IN', {
+          style: 'currency',
+          currency: 'INR',
+          minimumFractionDigits: 0
+        }).format(num); 
+      } catch { 
+        return `₹${num}`; 
+      }
+    }
+
+    // Return filtered orders based on search + status
+    function getFilteredOrders() {
+      const search = (document.getElementById('orderSearch')?.value || '').trim().toLowerCase();
+      const status = (document.getElementById('orderStatusFilter')?.value || '').trim();
+      let list = Array.isArray(adminData.orders) ? adminData.orders.slice() : [];
+
+      if (status) {
+        list = list.filter(o => (o.orderStatus || '').toLowerCase() === status.toLowerCase());
+      }
+      if (search) {
+        list = list.filter(o => {
+          const id = String(o._id || '').toLowerCase();
+          const name = (o.shippingAddress?.name || o.user?.name || '').toLowerCase();
+          return id.includes(search) || name.includes(search);
+        });
+      }
+      return list;
+    }
+
+    // Update orders section
+    function updateOrdersSection() {
+      const ordersContent = document.querySelector('#orders-content .admin-card-body');
+      const orders = getFilteredOrders();
+
+      if (orders.length === 0) {
+        ordersContent.innerHTML = `
+          <div style="text-align: center; padding: var(--admin-spacing-2xl); color: var(--admin-text-muted);">
+            <i class="fas fa-shopping-basket" style="font-size: 48px; margin-bottom: var(--admin-spacing); color: var(--admin-primary);"></i>
+            <h4 style="color: var(--admin-text-primary); margin-bottom: var(--admin-spacing-sm);">No Orders Found</h4>
+            <p style="color: var(--admin-text-secondary);">Try a different search term or status filter.</p>
+          </div>
+        `;
+        return;
+      }
+
+      // Render orders table when data exists
+      let tableHTML = `
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Order #</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Total</th>
+              <th>Customer</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+      orders.forEach(order => {
+        tableHTML += `
+          <tr>
+            <td><a href="./invoice.html?orderId=${order._id}" style="color: var(--admin-primary); text-decoration: none;">${order._id?.slice(-8) || 'N/A'}</a></td>
+            <td>${order.createdAt ? new Date(order.createdAt).toLocaleString() : '-'}</td>
+            <td><span class="status-badge status-${(order.orderStatus || 'pending').toLowerCase()}">${order.orderStatus || 'Pending'}</span></td>
+            <td>${formatPrice(order.totals?.total || 0)}</td>
+            <td>${order.shippingAddress?.name || 'Guest'}</td>
+            <td>
+              <button class="admin-btn admin-btn--sm admin-btn--primary" onclick="viewOrder('${order._id}')">View</button>
+              <button class="admin-btn admin-btn--sm admin-btn--secondary" onclick="openOrderStatusModal('${order._id}', '${order.orderStatus || 'Pending'}')">Update</button>
+            </td>
+          </tr>
+        `;
+      });
+
+      tableHTML += `
+          </tbody>
+        </table>
+      `;
+
+      ordersContent.innerHTML = tableHTML;
+    }
+
+    // Order status modal
+    function closeOrderStatusModal() {
+      const modal = document.getElementById('orderStatusModal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    function openOrderStatusModal(orderId, currentStatus) {
+      const modal = document.getElementById('orderStatusModal');
+      if (!modal) return;
+      modal.style.display = 'flex';
+      modal.dataset.orderId = orderId;
+      const select = modal.querySelector('select');
+      if (select) select.value = currentStatus || 'Pending';
+    }
+
+    async function saveOrderStatusUpdate() {
+      const modal = document.getElementById('orderStatusModal');
+      if (!modal) return;
+      const orderId = modal.dataset.orderId;
+      const select = modal.querySelector('select');
+      const status = select ? select.value : '';
+      if (!orderId || !status) return;
+
+      try {
+        const res = await fetch(`/api/admin/orders/${encodeURIComponent(orderId)}/status`, {
+          method: 'PATCH',
+          headers: { 'content-type': 'application/json', 'accept': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ status })
+        });
+        if (!res.ok) throw new Error('failed');
+        closeOrderStatusModal();
+        await loadData();
+      } catch (err) {
+        alert('Failed to update status');
+        console.error(err);
+      }
+    }
+
+    // Update consultations section
+    function updateConsultationsSection() {
+      const consultationsContent = document.querySelector('#consultations-content .admin-card-body');
+      
+      if (adminData.consultations.length === 0) {
+        consultationsContent.innerHTML = `
+          <div style="text-align: center; padding: var(--admin-spacing-2xl); color: var(--admin-text-muted);">
+            <i class="fas fa-comments" style="font-size: 48px; margin-bottom: var(--admin-spacing); color: var(--admin-primary);"></i>
+            <h4 style="color: var(--admin-text-primary); margin-bottom: var(--admin-spacing-sm);">No Consultations Yet</h4>
+            <p style="color: var(--admin-text-secondary);">Consultations will appear here once customers start requesting them.</p>
+          </div>
+        `;
+        return;
+      }
+
+      // Group consultations by status
+      const pendingConsultations = adminData.consultations.filter(c => c.status === 'Pending' || !c.status);
+      const inProgressConsultations = adminData.consultations.filter(c => c.status === 'Under Review');
+      const completedConsultations = adminData.consultations.filter(c => c.status === 'Solved');
+
+      // Render consultations with status sections
+      consultationsContent.innerHTML = `
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
+          <!-- Pending Section -->
+          <div style="background: var(--admin-bg-tertiary); border-radius: var(--admin-radius); padding: 20px;">
+            <h4 style="color: var(--admin-warning); margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+              <i class="fas fa-clock"></i>
+              Pending (${pendingConsultations.length})
+            </h4>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              ${pendingConsultations.map(consultation => renderConsultationCard(consultation, 'Pending')).join('')}
+            </div>
+          </div>
+
+          <!-- In Progress Section -->
+          <div style="background: var(--admin-bg-tertiary); border-radius: var(--admin-radius); padding: 20px;">
+            <h4 style="color: var(--admin-info); margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+              <i class="fas fa-spinner"></i>
+              In Progress (${inProgressConsultations.length})
+            </h4>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              ${inProgressConsultations.map(consultation => renderConsultationCard(consultation, 'Under Review')).join('')}
+            </div>
+          </div>
+
+          <!-- Completed Section -->
+          <div style="background: var(--admin-bg-tertiary); border-radius: var(--admin-radius); padding: 20px;">
+            <h4 style="color: var(--admin-success); margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+              <i class="fas fa-check"></i>
+              Completed (${completedConsultations.length})
+            </h4>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              ${completedConsultations.map(consultation => renderConsultationCard(consultation, 'Solved')).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Helper function to render individual consultation card
+    function renderConsultationCard(consultation, currentStatus) {
+      const consultId = consultation._id || consultation.id;
+      const customerName = consultation.userId?.name || consultation.customer || 'Customer';
+      const productName = consultation.productId?.name || 'General Query';
+      const subject = consultation.subject || '';
+      const message = consultation.message || '';
+      const createdAt = consultation.createdAt ? new Date(consultation.createdAt).toLocaleDateString() : '';
+      const hasReply = consultation.adminReply && consultation.adminReply.trim();
+
+      return `
+        <div style="background: var(--admin-bg-primary); border-radius: 8px; padding: 16px; border-left: 4px solid var(--admin-${currentStatus === 'Pending' ? 'warning' : currentStatus === 'Under Review' ? 'info' : 'success'});">
+          <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
+            <div>
+              <div style="font-weight: 600; color: var(--admin-text-primary);">${customerName}</div>
+              <div style="font-size: 12px; color: var(--admin-text-secondary);">${consultId}</div>
+            </div>
+            <span class="admin-badge admin-badge-${currentStatus === 'Pending' ? 'warning' : currentStatus === 'Under Review' ? 'info' : 'success'}">${currentStatus}</span>
+          </div>
+          
+          <div style="margin-bottom: 8px;">
+            <div style="font-size: 14px; font-weight: 600; color: var(--admin-primary); margin-bottom: 4px;">${productName}</div>
+            <div style="font-weight: 600; color: var(--admin-text-primary); margin-bottom: 4px;">${subject}</div>
+            <div style="font-size: 13px; color: var(--admin-text-secondary); line-height: 1.4;">${message.length > 100 ? message.substring(0, 100) + '...' : message}</div>
+          </div>
+          
+          ${hasReply ? `
+            <div style="background: var(--admin-success); color: white; padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; font-size: 12px;">
+              <strong>Admin Replied:</strong> ${consultation.adminReply.substring(0, 50)}${consultation.adminReply.length > 50 ? '...' : ''}
+            </div>
+          ` : ''}
+          
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;">
+            <div style="font-size: 12px; color: var(--admin-text-secondary);">${createdAt}</div>
+            <div style="display: flex; gap: 8px;">
+              <button class="admin-btn admin-btn--sm admin-btn--primary" onclick="respondConsultation('${consultId}')">Reply</button>
+              <select class="admin-select" style="width: 100px; font-size: 12px;" onchange="updateConsultationStatus('${consultId}', this.value)">
+                <option value="">Status</option>
+                <option value="Pending" ${currentStatus === 'Pending' ? 'selected' : ''}>Pending</option>
+                <option value="Under Review" ${currentStatus === 'Under Review' ? 'selected' : ''}>In Progress</option>
+                <option value="Solved" ${currentStatus === 'Solved' ? 'selected' : ''}>Completed</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function escapeCsv(value) {
+      if(value === null || value === undefined) return '';
+      const str = String(value);
+      if (/[",\n]/.test(str)) {
+        return `"${str.replace(/"/g, '""')}"`;
+      }
+      return str;
+    }
+
+    function downloadCsv(filename, rows) {
+      const csv = rows.map(r => r.map(escapeCsv).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.setAttribute('href', url);
+      link.setAttribute('download', filename);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadCustomerReport() {
+      if(!adminData.orders || !adminData.orders.length) {
+        alert('No orders available to export.');
+        return;
+      }
+
+      const rows = [
+        ['Order ID', 'Customer Name', 'Customer Email', 'Total (INR)', 'Status', 'Date']
+      ];
+
+      adminData.orders.forEach(order => {
+        const name = order.shippingAddress?.name || order.user?.name || 'Unknown';
+        const email = order.shippingAddress?.email || order.user?.email || '';
+        const total = (order.totals?.total ?? order.totals?.grandTotal ?? order.total ?? 0);
+        const status = order.orderStatus || order.status || 'Pending';
+        const date = order.createdAt ? new Date(order.createdAt).toLocaleString() : '';
+        rows.push([order._id || '', name, email, total, status, date]);
+      });
+
+      downloadCsv(`ravimart_orders_report_${new Date().toISOString().slice(0,10)}.csv`, rows);
+    }
+
+    function exportOrders() {
+      if(!adminData.orders || !adminData.orders.length) {
+        alert('No orders available to export.');
+        return;
+      }
+
+      const totalOrders = adminData.orders.length;
+      const now = new Date().toLocaleString();
+
+      const rows = [
+        ['Report Generated At', now],
+        ['Total Orders', totalOrders],
+        [],
+        ['Order ID', 'Customer Name', 'Total (INR)', 'Status', 'Date']
+      ];
+
+      adminData.orders.forEach(order => {
+        const name = order.shippingAddress?.name || order.user?.name || 'Unknown';
+        const total = (order.totals?.total ?? order.totals?.grandTotal ?? order.total ?? 0);
+        const status = order.orderStatus || order.status || 'Pending';
+        const date = order.createdAt ? new Date(order.createdAt).toLocaleString() : '';
+        rows.push([order._id || '', name, total, status, date]);
+      });
+
+      downloadCsv(`ravimart_orders_export_${new Date().toISOString().slice(0,10)}.csv`, rows);
+    }
+
+    // Update reports section
+    async function updateReportsSection() {
+      const reportsContent = document.querySelector('#reports-content .admin-card-body');
+      const periodSelect = document.querySelector('#reports-content .admin-select');
+      
+      // Extract numeric value from period text (e.g., "Last 30 Days" -> "30")
+      let selectedPeriod = '30'; // default
+      if (periodSelect && periodSelect.value) {
+        const match = periodSelect.value.match(/\d+/);
+        selectedPeriod = match ? match[0] : '30';
+      }
+
+      try {
+        // Fetch sales report data from API
+        console.log('Fetching sales report with period:', selectedPeriod);
+        const response = await fetch(`/api/admin/sales-report?period=${selectedPeriod}`, {
+          headers: { 'accept': 'application/json' },
+          credentials: 'include'
+        });
+
+        console.log('Sales report response status:', response.status);
+        
+        if (!response.ok) {
+          const errorText = await response.text();
+          console.error('Sales report error response:', errorText);
+          throw new Error('Failed to fetch sales report');
+        }
+
+        const reportData = await response.json();
+        console.log('Sales report data:', reportData);
+        const salesReport = reportData.data;
+
+        if (!salesReport || salesReport.totalOrders === 0) {
+          reportsContent.innerHTML = `
+            <div style="height: 300px; background: var(--admin-bg-tertiary); border-radius: var(--admin-radius); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--admin-text-muted);">
+              <i class="fas fa-chart-line" style="font-size: 48px; margin-bottom: 16px; color: var(--admin-primary);"></i>
+              <h4 style="color: var(--admin-text-primary); margin-bottom: 8px;">No Sales Data Available</h4>
+              <p style="color: var(--admin-text-secondary); text-align: center; max-width: 300px;">Reports and analytics will appear here once your first order is placed.</p>
+            </div>
+          `;
+          return;
+        }
+
+        // Create sales chart
+        const canvasId = `salesChart-${Date.now()}`;
+        reportsContent.innerHTML = `
+          <div style="display: flex; flex-direction: column; gap: 20px;">
+            <!-- Summary Stats -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+              <div style="padding: 20px; background: var(--admin-bg-tertiary); border-radius: var(--admin-radius); border-left: 4px solid var(--admin-primary);">
+                <div style="font-size: 14px; color: var(--admin-text-secondary); margin-bottom: 8px;">Total Revenue</div>
+                <div style="font-size: 28px; font-weight: 700; color: var(--admin-primary);">${formatPrice(salesReport.summary.totalRevenue)}</div>
+                <div style="font-size: 12px; color: ${salesReport.summary.growthRate >= 0 ? 'var(--admin-success)' : 'var(--admin-error)'}; margin-top: 4px;">
+                  ${salesReport.summary.growthRate >= 0 ? '↑' : '↓'} ${Math.abs(salesReport.summary.growthRate)}% from previous period
+                </div>
+              </div>
+              <div style="padding: 20px; background: var(--admin-bg-tertiary); border-radius: var(--admin-radius); border-left: 4px solid var(--admin-info);">
+                <div style="font-size: 14px; color: var(--admin-text-secondary); margin-bottom: 8px;">Total Orders</div>
+                <div style="font-size: 28px; font-weight: 700;">${salesReport.summary.totalOrders}</div>
+                <div style="font-size: 12px; color: var(--admin-text-secondary); margin-top: 4px;">Last ${selectedPeriod} days</div>
+              </div>
+              <div style="padding: 20px; background: var(--admin-bg-tertiary); border-radius: var(--admin-radius); border-left: 4px solid var(--admin-warning);">
+                <div style="font-size: 14px; color: var(--admin-text-secondary); margin-bottom: 8px;">Avg Order Value</div>
+                <div style="font-size: 28px; font-weight: 700;">${formatPrice(salesReport.summary.avgOrderValue)}</div>
+                <div style="font-size: 12px; color: var(--admin-text-secondary); margin-top: 4px;">Per order</div>
+              </div>
+            </div>
+
+            <!-- Sales Chart -->
+            <div style="background: var(--admin-bg-tertiary); border-radius: var(--admin-radius); padding: 20px;">
+              <h4 style="margin-bottom: 16px; color: var(--admin-text-primary);">Revenue Trends</h4>
+              <canvas id="${canvasId}" style="max-height: 300px;"></canvas>
+            </div>
+
+            <!-- Top Products -->
+            <div style="background: var(--admin-bg-tertiary); border-radius: var(--admin-radius); padding: 20px;">
+              <h4 style="margin-bottom: 16px; color: var(--admin-text-primary);">Top Selling Products</h4>
+              <div style="display: grid; gap: 12px;">
+                ${salesReport.topProducts.slice(0, 5).map((product, index) => `
+                  <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px; background: var(--admin-bg-primary); border-radius: 8px;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                      <div style="width: 32px; height: 32px; background: var(--admin-primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px;">
+                        ${index + 1}
+                      </div>
+                      <div>
+                        <div style="font-weight: 600; color: var(--admin-text-primary);">${product.productName}</div>
+                        <div style="font-size: 12px; color: var(--admin-text-secondary);">${product.totalSold} units sold</div>
+                      </div>
+                    </div>
+                    <div style="text-align: right;">
+                      <div style="font-weight: 600; color: var(--admin-primary);">${formatPrice(product.revenue)}</div>
+                      <div style="font-size: 12px; color: var(--admin-text-secondary);">Revenue</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Export Button -->
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <i class="fas fa-download" style="font-size: 24px; color: var(--admin-primary);"></i>
+              <div>
+                <div style="font-weight: 600;">Sales Report</div>
+                <div style="font-size: 13px; color: var(--admin-text-secondary);">Download a detailed CSV of sales analytics.</div>
+              </div>
+            </div>
+            <button class="admin-btn admin-btn--primary" style="max-width: 240px;" onclick="downloadSalesReport()">
+              <i class="fas fa-file-csv" style="margin-right: 8px;"></i>
+              Download Sales Report
+            </button>
+          </div>
+        `;
+
+        // Create the sales chart
+        createSalesChart(canvasId, salesReport.salesData);
+
+      } catch (error) {
+        console.error('Error loading sales report:', error);
+        reportsContent.innerHTML = `
+          <div style="height: 300px; background: var(--admin-bg-tertiary); border-radius: var(--admin-radius); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--admin-text-muted);">
+            <i class="fas fa-exclamation-triangle" style="font-size: 48px; margin-bottom: 16px; color: var(--admin-error);"></i>
+            <h4 style="color: var(--admin-text-primary); margin-bottom: 8px;">Error Loading Report</h4>
+            <p style="color: var(--admin-text-secondary); text-align: center; max-width: 300px;">Unable to load sales data. Please try again later.</p>
+          </div>
+        `;
+      }
+    }
+
+    // Create sales chart
+    function createSalesChart(canvasId, salesData) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+
+      const ctx = canvas.getContext('2d');
+      
+      // Prepare data for Chart.js
+      const labels = salesData.map(item => new Date(item.date).toLocaleDateString());
+      const revenueData = salesData.map(item => item.revenue);
+      const ordersData = salesData.map(item => item.orders);
+
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: 'Revenue (₹)',
+              data: revenueData,
+              borderColor: 'rgb(59, 130, 246)',
+              backgroundColor: 'rgba(59, 130, 246, 0.1)',
+              yAxisID: 'y',
+              tension: 0.4
+            },
+            {
+              label: 'Orders',
+              data: ordersData,
+              borderColor: 'rgb(34, 197, 94)',
+              backgroundColor: 'rgba(34, 197, 94, 0.1)',
+              yAxisID: 'y1',
+              tension: 0.4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: {
+            mode: 'index',
+            intersect: false,
+          },
+          scales: {
+            y: {
+              type: 'linear',
+              display: true,
+              position: 'left',
+              title: {
+                display: true,
+                text: 'Revenue (₹)'
+              }
+            },
+            y1: {
+              type: 'linear',
+              display: true,
+              position: 'right',
+              title: {
+                display: true,
+                text: 'Orders'
+              },
+              grid: {
+                drawOnChartArea: false,
+              },
+            },
+          },
+          plugins: {
+            legend: {
+              position: 'top',
+            },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  let label = context.dataset.label || '';
+                  if (label) {
+                    label += ': ';
+                  }
+                  if (context.parsed.y !== null) {
+                    if (context.datasetIndex === 0) {
+                      label += '₹' + context.parsed.y.toLocaleString();
+                    } else {
+                      label += context.parsed.y.toLocaleString();
+                    }
+                  }
+                  return label;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // Download sales report function
+    async function downloadSalesReport() {
+      try {
+        const periodSelect = document.querySelector('#reports-content .admin-select');
+        
+        // Extract numeric value from period text (e.g., "Last 30 Days" -> "30")
+        let selectedPeriod = '30'; // default
+        if (periodSelect && periodSelect.value) {
+          const match = periodSelect.value.match(/\d+/);
+          selectedPeriod = match ? match[0] : '30';
+        }
+        
+        const response = await fetch(`/api/admin/sales-report?period=${selectedPeriod}`, {
+          headers: { 'accept': 'application/json' },
+          credentials: 'include'
+        });
+
+        if (!response.ok) {
+          throw new Error('Failed to fetch sales report');
+        }
+
+        const reportData = await response.json();
+        const salesReport = reportData.data;
+
+        const rows = [
+          ['Sales Report Generated', new Date().toLocaleString()],
+          ['Period', `Last ${selectedPeriod} days`],
+          ['Start Date', new Date(salesReport.startDate).toLocaleDateString()],
+          ['End Date', new Date(salesReport.endDate).toLocaleDateString()],
+          [],
+          ['Summary'],
+          ['Total Revenue', salesReport.summary.totalRevenue],
+          ['Total Orders', salesReport.summary.totalOrders],
+          ['Average Order Value', salesReport.summary.avgOrderValue],
+          ['Growth Rate', `${salesReport.summary.growthRate}%`],
+          [],
+          ['Daily Sales Data'],
+          ['Date', 'Revenue', 'Orders', 'Average Order Value'],
+          ...salesReport.salesData.map(item => [
+            new Date(item.date).toLocaleDateString(),
+            item.revenue,
+            item.orders,
+            item.avgOrderValue
+          ]),
+          [],
+          ['Top Selling Products'],
+          ['Product Name', 'Units Sold', 'Revenue'],
+          ...salesReport.topProducts.map(item => [
+            item.productName,
+            item.totalSold,
+            item.revenue
+          ])
+        ];
+
+        downloadCsv(`ravimart_sales_report_${new Date().toISOString().slice(0,10)}.csv`, rows);
+      } catch (error) {
+        console.error('Error downloading sales report:', error);
+        alert('Failed to download sales report. Please try again.');
+      }
+    }
+
+    // Navigation functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const navItems = document.querySelectorAll('.admin-nav-item[data-page]');
+      const pageContents = document.querySelectorAll('.admin-page-content');
+      const adminTitle = document.querySelector('.admin-title');
+      
+      navItems.forEach(item => {
+        item.addEventListener('click', function(e) {
+          e.preventDefault();
+          
+          // Update active nav item
+          navItems.forEach(nav => nav.classList.remove('active'));
+          this.classList.add('active');
+          
+          // Hide all page contents
+          pageContents.forEach(content => content.style.display = 'none');
+          
+          // Show target page content
+          const targetPage = this.dataset.page;
+          const targetContent = document.getElementById(targetPage + '-content');
+          if (targetContent) {
+            targetContent.style.display = 'block';
+            
+            // Update page title
+            const pageTitles = {
+              'dashboard': 'Dashboard',
+              'products': 'Products',
+              'orders': 'Orders',
+              'consultations': 'Consultations',
+              'reports': 'Reports',
+            };
+            
+            if (pageTitles[targetPage]) {
+              adminTitle.textContent = pageTitles[targetPage];
+            }
+          }
+        });
+      });
+      
+      // Load initial data
+      loadData();
+
+      // Search + filter orders
+      const searchInput = document.getElementById('orderSearch');
+      const statusFilter = document.getElementById('orderStatusFilter');
+      if (searchInput) searchInput.addEventListener('input', updateOrdersSection);
+      if (statusFilter) statusFilter.addEventListener('change', updateOrdersSection);
+
+      // Order export
+      const exportBtn = document.getElementById('exportOrdersBtn');
+      if (exportBtn) {
+        exportBtn.addEventListener('click', exportOrders);
+      }
+
+      // Period select for reports
+      const periodSelect = document.querySelector('#reports-content .admin-select');
+      if (periodSelect) {
+        periodSelect.addEventListener('change', updateReportsSection);
+      }
+    });
+
+    // Modal functions
+    let editingProduct = null;
+
+    function showAddProductModal() {
+      editingProduct = null;
+      document.getElementById('modalTitle').textContent = 'Add Product';
+      document.getElementById('productForm').reset();
+      document.getElementById('productActive').checked = true;
+      document.getElementById('productModal').style.display = 'flex';
+    }
+
+    function closeProductModal() {
+      document.getElementById('productModal').style.display = 'none';
+      editingProduct = null;
+    }
+
+    function editProduct(id) {
+      const product = adminData.products.find(p => (p._id || p.id) === id);
+      if (product) {
+        editingProduct = product;
+        document.getElementById('modalTitle').textContent = 'Edit Product';
+        document.getElementById('productName').value = product.name;
+        document.getElementById('productCategory').value = product.category;
+        document.getElementById('productPrice').value = product.price;
+        document.getElementById('productStock').value = product.stock;
+        document.getElementById('productDescription').value = product.description || '';
+        document.getElementById('productImage').value = product.images && product.images[0] ? product.images[0] : '';
+        document.getElementById('productActive').checked = product.isActive;
+        document.getElementById('productModal').style.display = 'flex';
+      }
+    }
+
+    async function saveProduct() {
+      const formData = {
+        name: document.getElementById('productName').value.trim(),
+        category: document.getElementById('productCategory').value,
+        price: parseFloat(document.getElementById('productPrice').value),
+        stock: parseInt(document.getElementById('productStock').value),
+        description: document.getElementById('productDescription').value.trim(),
+        images: document.getElementById('productImage').value.trim() ? [document.getElementById('productImage').value.trim()] : [],
+        isActive: document.getElementById('productActive').checked
+      };
+
+      // Validation
+      if (!formData.name || !formData.category || formData.price < 0 || formData.stock < 0) {
+        alert('Please fill in all required fields with valid values');
+        return;
+      }
+
+      try {
+        const url = editingProduct ? 
+          `/api/admin/products/${editingProduct._id || editingProduct.id}` : 
+          '/api/admin/products';
+        
+        const method = editingProduct ? 'PUT' : 'POST';
+        
+        const response = await fetch(url, {
+          method: method,
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          credentials: 'include',
+          body: JSON.stringify(formData)
+        });
+
+        if (response.ok) {
+          const savedProduct = await response.json();
+          
+          // Update local data for display
+          if (editingProduct) {
+            // Update existing product
+            const index = adminData.products.findIndex(p => (p._id || p.id) === (editingProduct._id || editingProduct.id));
+            if (index !== -1) {
+              adminData.products[index] = savedProduct.data || savedProduct;
+              // Update image if provided
+              if (formData.images && formData.images.length > 0) {
+                adminData.products[index].images = formData.images;
+              }
+            }
+          } else {
+            // Add new product
+            adminData.products.push(savedProduct.data || savedProduct);
+          }
+          
+          // Update displays
+          updateDashboard();
+          closeProductModal();
+          alert(editingProduct ? 'Product updated successfully!' : 'Product added successfully!');
+          
+          // Refresh the products page if user navigates there
+          if (window.location.pathname.includes('admin-products.html')) {
+            setTimeout(() => {
+              window.location.reload();
+            }, 1000);
+          }
+        } else {
+          alert('Failed to save product');
+        }
+      } catch (error) {
+        console.error('Error saving product:', error);
+        alert('Error saving product');
+      }
+    }
+
+    function searchProducts() {
+      const searchTerm = document.getElementById('productSearch').value.toLowerCase();
+      const categoryFilter = document.getElementById('categoryFilter').value;
+      
+      const filteredProducts = adminData.products.filter(product => {
+        const matchesSearch = !searchTerm || 
+          product.name.toLowerCase().includes(searchTerm) ||
+          (product._id || product.id).toString().includes(searchTerm);
+        const matchesCategory = !categoryFilter || product.category === categoryFilter;
+        return matchesSearch && matchesCategory;
+      });
+      
+      // Re-render products table with filtered results
+      const productsContent = document.querySelector('#products-content .admin-card-body');
+      if (filteredProducts.length === 0) {
+        productsContent.innerHTML = `
+          <div style="text-align: center; padding: var(--admin-spacing-2xl); color: var(--admin-text-muted);">
+            <i class="fas fa-search" style="font-size: 48px; margin-bottom: var(--admin-spacing); color: var(--admin-primary);"></i>
+            <h4 style="color: var(--admin-text-primary); margin-bottom: var(--admin-spacing-sm);">No Products Found</h4>
+            <p style="color: var(--admin-text-secondary);">No products match your search criteria.</p>
+          </div>
+        `;
+      } else {
+        let tableHTML = `
+          <div class="admin-toolbar">
+            <div class="admin-toolbar-left">
+              <input type="text" class="admin-input" placeholder="Search products..." style="width: 250px;" id="productSearch" onkeyup="searchProducts()">
+              <select class="admin-select" id="categoryFilter" onchange="filterProducts()">
+                <option value="">All Categories</option>
+                <option value="electronics">Electronics</option>
+                <option value="hardware">Hardware</option>
+                <option value="tools">Tools</option>
+              </select>
+            </div>
+            <div class="admin-toolbar-right">
+              <button class="admin-btn admin-btn--primary" onclick="showAddProductModal()">
+                <i class="fas fa-plus"></i>
+                Add Product
+              </button>
+            </div>
+          </div>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Product ID</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+        `;
+        
+        filteredProducts.forEach(product => {
+          tableHTML += `
+            <tr>
+              <td>${product._id || product.id}</td>
+              <td>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <img src="${product.images && product.images[0] ? product.images[0] : 'https://picsum.photos/seed/' + product.name + '/100/100.jpg'}" alt="${product.name}" style="width: 40px; height: 40px; object-fit: cover; border-radius: 6px;">
+                  <div>
+                    <div style="font-weight: 600;">${product.name}</div>
+                    <div class="admin-badge admin-badge-info" style="font-size: 11px; margin-top: 4px;">${product.category}</div>
+                  </div>
+                </div>
+              </td>
+              <td>${product.category}</td>
+              <td>₹${product.price}</td>
+              <td>${product.stock}</td>
+              <td><span class="admin-badge admin-badge-${product.isActive ? 'success' : 'error'}">${product.isActive ? 'Active' : 'Inactive'}</span></td>
+              <td>
+                <button class="admin-btn admin-btn--primary" onclick="editProduct('${product._id || product.id}')">Edit</button>
+                <button class="admin-btn admin-btn--danger" onclick="deleteProduct('${product._id || product.id}')">Delete</button>
+              </td>
+            </tr>
+          `;
+        });
+        
+        tableHTML += `
+            </tbody>
+          </table>
+        `;
+        
+        productsContent.innerHTML = tableHTML;
+      }
+    }
+
+    function filterProducts() {
+      searchProducts();
+    }
+
+    function openOrderDetailsModal(orderId) {
+      const modal = document.getElementById('orderDetailsModal');
+      if (!modal) return;
+      const order = adminData.orders.find(o => String(o._id) === String(orderId));
+      if (!order) {
+        alert('Order not found');
+        return;
+      }
+
+      modal.style.display = 'flex';
+      modal.dataset.orderId = orderId;
+
+      const orderIdEl = modal.querySelector('#orderDetailsId');
+      const orderDateEl = modal.querySelector('#orderDetailsDate');
+      const orderStatusEl = modal.querySelector('#orderDetailsStatus');
+      const orderTotalEl = modal.querySelector('#orderDetailsTotal');
+      const orderCustomerEl = modal.querySelector('#orderDetailsCustomer');
+      const orderItemsEl = modal.querySelector('#orderDetailsItems');
+      const orderAddressEl = modal.querySelector('#orderDetailsAddress');
+
+      if (orderIdEl) orderIdEl.textContent = order._id || '';
+      if (orderDateEl) orderDateEl.textContent = order.createdAt ? new Date(order.createdAt).toLocaleString() : '';
+      if (orderStatusEl) orderStatusEl.textContent = order.orderStatus || 'Pending';
+      if (orderTotalEl) orderTotalEl.textContent = formatPrice(order.totals?.total || (order.totals?.grandTotal ?? order.total) || 0);
+      if (orderCustomerEl) orderCustomerEl.textContent = order.shippingAddress?.name || order.user?.name || 'Guest';
+
+      if (orderAddressEl) {
+        const addr = order.shippingAddress;
+        orderAddressEl.textContent = addr ? `${addr.addr1 || ''} ${addr.addr2 || ''} ${addr.city || ''} ${addr.state || ''} ${addr.pincode || ''}`.trim() : '';
+      }
+
+      if (orderItemsEl) {
+        const items = order.items || [];
+        orderItemsEl.innerHTML = items.length ? items.map(i => `<li>${i.name} x ${i.qty} — ₹${i.unitPrice}</li>`).join('') : '<li>No items found</li>';
+      }
+    }
+
+    function closeOrderDetailsModal() {
+      const modal = document.getElementById('orderDetailsModal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    function viewOrder(id) {
+      openOrderDetailsModal(id);
+    }
+
+    // Show notifications function
+    function showNotifications() {
+      alert('New Orders: 0\nNew Consultations: 0\n\nClick to view details in respective sections.');
+    }
+
+    // Export customers function
+    function exportCustomers() {
+      // For now, mock customer data
+      const customers = [
+        { name: 'John Doe', email: 'john@example.com', orders: 0, joinedDate: '2024-01-15' },
+        { name: 'Jane Smith', email: 'jane@example.com', orders: 2, joinedDate: '2024-01-20' }
+      ];
+      
+      const csvContent = [
+        'Name,Email,Total Orders,Joined Date',
+        ...customers.map(customer => `${customer.name},${customer.email},${customer.orders},${customer.joinedDate}`)
+      ].join('\n');
+      
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      const url = URL.createObjectURL(blob);
+      link.setAttribute('href', url);
+      link.setAttribute('download', `customers_${new Date().toISOString().split('T')[0]}.csv`);
+      link.style.visibility = 'hidden';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      
+      alert(`Exported ${customers.length} customers successfully!`);
+    }
+    function showCustomerDetails() {
+      // This would typically fetch customer data from API
+      // For now, showing mock data
+      const customers = [
+        { name: 'John Doe', email: 'john@example.com', orders: 0, joinedDate: '2024-01-15' },
+        { name: 'Jane Smith', email: 'jane@example.com', orders: 2, joinedDate: '2024-01-20' }
+      ];
+      
+      let customerList = customers.map(customer => `
+        <tr>
+          <td>${customer.name}</td>
+          <td>${customer.email}</td>
+          <td>${customer.orders}</td>
+          <td>${customer.joinedDate}</td>
+        </tr>
+      `).join('');
+      
+      const modal = document.createElement('div');
+      modal.className = 'admin-modal';
+      modal.style.display = 'flex';
+      modal.innerHTML = `
+        <div class="admin-modal-content">
+          <div class="admin-modal-header">
+            <h3>Customer Details</h3>
+            <button class="admin-modal-close" onclick="this.parentElement.parentElement.style.display='none'">&times;</button>
+          </div>
+          <div class="admin-modal-body">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Total Orders</th>
+                  <th>Joined Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${customerList}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      
+      document.body.appendChild(modal);
+    }
+
+    // Export products function
+    function exportProducts() {
+      try {
+        const products = adminData.products;
+        if (products.length === 0) {
+          alert('No products to export');
+          return;
+        }
+        
+        // Create CSV content
+        const headers = ['Name', 'Category', 'Price', 'Stock', 'Status'];
+        const rows = products.map(product => [
+          `"${product.name || ''}"`,
+          `"${product.category || ''}"`,
+          `"${product.price || 0}"`,
+          `"${product.stock || 0}"`,
+          `"${product.isActive ? 'Active' : 'Inactive'}"`
+        ]);
+        const csvContent = [
+          headers.join(','),
+          ...rows.map(row => row.join(','))
+        ].join('\n');
+        
+        // Create and download CSV file
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        const url = URL.createObjectURL(blob);
+        link.setAttribute('href', url);
+        link.setAttribute('download', `products_${new Date().toISOString().split('T')[0]}.csv`);
+        link.style.visibility = 'hidden';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        
+        alert(`Exported ${products.length} products successfully!`);
+      } catch (error) {
+        console.error('Export error:', error);
+        alert('Failed to export products');
+      }
+    }
+
+    // Refresh products function
+    function refreshProducts() {
+      loadDashboardData();
+    }
+
+    // Logout functionality
+    function logout() {
+      if (confirm('Are you sure you want to logout?')) {
+        AdminAuth.logout();
+      }
+    }
+
+    // Missing function stubs - these need to be implemented
+    function showNotifications() {
+      window.location.href = './admin-consultations.html';
+    }
+
+    function showAddProductModal() {
+      const modal = document.getElementById('productModal');
+      if (modal) modal.style.display = 'flex';
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('productModal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    function editProduct(id) {
+      const product = adminData.products.find(p => (p._id || p.id) === id);
+      if (!product) return;
+      
+      editingProduct = product;
+      
+      // Populate modal fields
+      document.getElementById('modalTitle').textContent = 'Edit Product';
+      document.getElementById('productName').value = product.name || '';
+      document.getElementById('productCategory').value = product.category || '';
+      document.getElementById('productPrice').value = product.price || '';
+      document.getElementById('productStock').value = product.stock || '';
+      document.getElementById('productDescription').value = product.description || '';
+      document.getElementById('productImage').value = product.images && product.images.length > 0 ? product.images[0] : '';
+      document.getElementById('productActive').checked = product.isActive !== false;
+      
+      // Show modal
+      const modal = document.getElementById('productModal');
+      if (modal) modal.style.display = 'flex';
+    }
+
+    async function deleteProduct(id) {
+      if (!confirm('Are you sure you want to delete this product?')) return;
+      
+      try {
+        const response = await fetch(`/api/admin/products/${id}`, {
+          method: 'DELETE',
+          headers: { 'accept': 'application/json' },
+          credentials: 'include'
+        });
+        
+        if (response.ok) {
+          // Remove from local data
+          adminData.products = adminData.products.filter(p => (p._id || p.id) !== id);
+          
+          // Update displays
+          updateDashboard();
+          alert('Product deleted successfully!');
+        } else {
+          alert('Failed to delete product');
+        }
+      } catch (error) {
+        console.error('Error deleting product:', error);
+        alert('Error deleting product');
+      }
+    }
+
+    function viewOrder(id) {
+      openOrderDetailsModal(id);
+    }
+
+    function trackOrder(id) {
+      alert(`Track order ${id} - functionality coming soon`);
+    }
+
+    function respondConsultation(id) {
+      const consultation = adminData.consultations.find(c => (c._id || c.id) === id);
+      if (!consultation) {
+        alert('Consultation not found');
+        return;
+      }
+
+      // Populate modal with consultation details
+      document.getElementById('consultResponseId').textContent = consultation._id || id;
+      document.getElementById('consultResponseCustomer').textContent = consultation.userId?.name || consultation.customer || 'Customer';
+      document.getElementById('consultResponseProduct').textContent = consultation.productId?.name || 'General Query';
+      document.getElementById('consultResponseSubject').textContent = consultation.subject || '';
+      document.getElementById('consultResponseMessage').textContent = consultation.message || '';
+      document.getElementById('consultResponseText').value = '';
+
+      // Show modal
+      document.getElementById('consultationResponseModal').style.display = 'flex';
+    }
+
+    function closeConsultationResponseModal() {
+      document.getElementById('consultationResponseModal').style.display = 'none';
+    }
+
+    async function sendConsultationResponse() {
+      const consultationId = document.getElementById('consultResponseId').textContent;
+      const responseText = document.getElementById('consultResponseText').value.trim();
+
+      if (!responseText) {
+        alert('Please enter a response');
+        return;
+      }
+
+      try {
+        // Use secure endpoint for admin reply
+        const response = await fetch(`/api/admin/consultations/${consultationId}/reply`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          credentials: 'include',
+          body: JSON.stringify({ message: responseText })
+        });
+
+        if (!response.ok) {
+          throw new Error('Failed to send response');
+        }
+
+        // Close modal and refresh data
+        closeConsultationResponseModal();
+        await loadData();
+        alert('✅ Response sent successfully! Consultation status updated to "Under Review".');
+        
+      } catch (error) {
+        console.error('Error sending response:', error);
+        // Fallback to public endpoint if authentication fails
+        try {
+          const fallbackResponse = await fetch(`/api/admin/consultations-public-reply/${consultationId}`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({ message: responseText })
+          });
+
+          if (fallbackResponse.ok) {
+            closeConsultationResponseModal();
+            await loadData();
+            alert('✅ Response sent successfully!');
+          } else {
+            throw new Error('Fallback also failed');
+          }
+        } catch (fallbackError) {
+          alert('❌ Failed to send response. Please try again.');
+        }
+      }
+    }
+
+    async function updateConsultationStatus(id, newStatus) {
+      if (!newStatus) return;
+      
+      const statusLabels = {
+        'Pending': 'Pending',
+        'Under Review': 'In Progress', 
+        'Solved': 'Completed'
+      };
+      
+      console.log('🔄 Updating consultation status:', id, '→', newStatus);
+      
+      try {
+        const response = await fetch(`/api/admin/consultations/${id}/status`, {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          credentials: 'include',
+          body: JSON.stringify({ status: newStatus })
+        });
+
+        if (!response.ok) {
+          throw new Error('Failed to update status');
+        }
+
+        console.log('✅ Status updated successfully, reloading data...');
+        await loadData();
+        alert(`✅ Consultation moved to "${statusLabels[newStatus]}" section!`);
+        
+      } catch (error) {
+        console.error('Error updating status:', error);
+        // Fallback to public endpoint
+        try {
+          console.log('🔄 Trying fallback endpoint...');
+          const fallbackResponse = await fetch(`/api/admin/consultations-public-status/${id}`, {
+            method: 'PATCH',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({ status: newStatus })
+          });
+
+          if (fallbackResponse.ok) {
+            console.log('✅ Fallback successful, reloading data...');
+            await loadData();
+            alert(`✅ Consultation moved to "${statusLabels[newStatus]}" section!`);
+          } else {
+            throw new Error('Fallback failed');
+          }
+        } catch (fallbackError) {
+          console.error('❌ Both endpoints failed:', fallbackError);
+          alert('❌ Failed to update status. Please try again.');
+        }
+      }
+    }
+
+    function viewConsultation(id) {
+      const consultation = adminData.consultations.find(c => (c._id || c.id) === id);
+      if (!consultation) {
+        alert('Consultation not found');
+        return;
+      }
+
+      // Show consultation details in an alert for now
+      const details = `
+Consultation ID: ${consultation._id || id}
+Customer: ${consultation.userId?.name || consultation.customer || 'Customer'}
+Subject: ${consultation.subject || ''}
+Message: ${consultation.message || ''}
+Status: ${consultation.status || 'Pending'}
+${consultation.adminReply ? `Admin Response: ${consultation.adminReply}` : 'No admin response yet'}
+      `.trim();
+
+      alert(details);
+    }
+  </script>
+</body>
+</html>

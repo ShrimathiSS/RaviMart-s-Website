@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Dashboard | RaviMart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles-admin.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-dashboard">
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="admin-sidebar-header">
+      <a href="#" class="admin-brand">
+        <i class="fas fa-bolt"></i>
+        <span>RaviMart Admin</span>
+      </a>
+    </div>
+    <nav class="admin-nav">
+      <a href="./admin.html" class="admin-nav-item active">
+        <i class="fas fa-tachometer-alt"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="./admin-products.html" class="admin-nav-item">
+        <i class="fas fa-box"></i>
+        <span>Products</span>
+      </a>
+      <a href="./admin-orders.html" class="admin-nav-item">
+        <i class="fas fa-shopping-cart"></i>
+        <span>Orders</span>
+      </a>
+      <a href="./admin-consultations.html" class="admin-nav-item">
+        <i class="fas fa-comments"></i>
+        <span>Consultations</span>
+      </a>
+      <a href="./admin-reports.html" class="admin-nav-item">
+        <i class="fas fa-chart-bar"></i>
+        <span>Reports</span>
+      </a>
+      <a href="#" class="admin-nav-item admin-nav-logout" onclick="logout(event)">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </a>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-header">
+      <h1 class="admin-title">Admin Dashboard</h1>
+      <div class="admin-actions">
+        <button class="admin-btn">
+          <i class="fas fa-bell"></i>
+          <span>Notifications</span>
+        </button>
+        <button class="admin-btn admin-btn--primary">
+          <i class="fas fa-user"></i>
+          <span>Admin</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <div class="admin-stats-grid">
+        <div class="admin-stat-card">
+          <div class="admin-stat-icon">
+            <i class="fas fa-box"></i>
+          </div>
+          <div class="admin-stat-content">
+            <div class="admin-stat-value" id="totalProducts">0</div>
+            <div class="admin-stat-label">Total Products</div>
+            <div class="admin-stat-description">Active products in catalog</div>
+          </div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="admin-stat-icon">
+            <i class="fas fa-shopping-cart"></i>
+          </div>
+          <div class="admin-stat-content">
+            <div class="admin-stat-value" id="totalOrders">0</div>
+            <div class="admin-stat-label">Total Orders</div>
+            <div class="admin-stat-description">All time orders</div>
+          </div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="admin-stat-icon">
+            <i class="fas fa-dollar-sign"></i>
+          </div>
+          <div class="admin-stat-content">
+            <div class="admin-stat-value" id="totalSales">₹0</div>
+            <div class="admin-stat-label">Total Sales</div>
+            <div class="admin-stat-description">Gross revenue</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-action-grid">
+        <div class="admin-action-card">
+          <div class="admin-action-icon">
+            <i class="fas fa-shopping-cart"></i>
+          </div>
+          <div class="admin-action-content">
+            <h3 class="admin-action-title">Orders</h3>
+            <p class="admin-action-description">View and update order status</p>
+            <a href="./admin-orders.html" class="admin-btn admin-btn--primary">View Orders</a>
+          </div>
+        </div>
+        <div class="admin-action-card">
+          <div class="admin-action-icon">
+            <i class="fas fa-box"></i>
+          </div>
+          <div class="admin-action-content">
+            <h3 class="admin-action-title">Products</h3>
+            <p class="admin-action-description">Manage catalog and stock levels</p>
+            <a href="./admin-products.html" class="admin-btn admin-btn--primary">Manage Products</a>
+          </div>
+        </div>
+        <div class="admin-action-card">
+          <div class="admin-action-icon">
+            <i class="fas fa-comments"></i>
+          </div>
+          <div class="admin-action-content">
+            <h3 class="admin-action-title">Consultations</h3>
+            <p class="admin-action-description">Respond to customer requests</p>
+            <a href="./admin-consultations.html" class="admin-btn admin-btn--primary">View Consultations</a>
+          </div>
+        </div>
+        <div class="admin-action-card">
+          <div class="admin-action-icon">
+            <i class="fas fa-chart-bar"></i>
+          </div>
+          <div class="admin-action-content">
+            <h3 class="admin-action-title">Reports</h3>
+            <p class="admin-action-description">Sales, orders, and revenue summary</p>
+            <a href="./admin-reports.html" class="admin-btn admin-btn--primary">View Reports</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    async function loadDashboardData() {
+      try {
+        const productsResponse = await fetch('http://localhost:4001/api/products');
+        if (productsResponse.ok) {
+          const productsData = await productsResponse.json();
+          const productsCount = productsData.data ? productsData.data.length : productsData.length;
+          document.getElementById('totalProducts').textContent = productsCount;
+        }
+        document.getElementById('totalOrders').textContent = '0';
+        document.getElementById('totalSales').textContent = '₹0';
+      } catch (error) {
+        document.getElementById('totalProducts').textContent = '0';
+        document.getElementById('totalOrders').textContent = '0';
+        document.getElementById('totalSales').textContent = '₹0';
+      }
+    }
+
+    function logout(event) {
+      event.preventDefault();
+      if (confirm('Are you sure you want to logout?')) {
+        localStorage.removeItem('adminData');
+        localStorage.removeItem('adminToken');
+        window.location.href = './admin-login.html';
+      }
+    }
+
+    function setupMobileSidebar() {
+      const sidebar = document.getElementById('adminSidebar');
+      const toggleBtn = document.createElement('button');
+      toggleBtn.innerHTML = '<i class="fas fa-bars"></i>';
+      toggleBtn.className = 'admin-sidebar-toggle';
+      toggleBtn.style.cssText = 'display: none; position: fixed; top: 20px; left: 20px; z-index: 1001; background: var(--admin-primary); color: white; border: none; border-radius: var(--admin-radius); padding: var(--admin-spacing-sm); cursor: pointer;';
+      document.body.appendChild(toggleBtn);
+      toggleBtn.addEventListener('click', function() {
+        sidebar.classList.toggle('open');
+      });
+      function checkMobile() {
+        if (window.innerWidth <= 1024) {
+          toggleBtn.style.display = 'block';
+        } else {
+          toggleBtn.style.display = 'none';
+          sidebar.classList.remove('open');
+        }
+      }
+      checkMobile();
+      window.addEventListener('resize', checkMobile);
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      loadDashboardData();
+      setupMobileSidebar();
+    });
+  </script>
+</body>
+</html>
